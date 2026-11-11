@@ -1,0 +1,13 @@
+{
+  "sample_id": "table_01",
+  "category": "complex_tables",
+  "zotero_attachment_key": "5ZAHCFHC",
+  "source_pdf_name": "Lim 等 - 2026 - Speaking Longer Than Learned Training-Free Long-Form Generation for Full-Stream Text-to-Speech.pdf",
+  "page_1based": 4,
+  "total_pages_in_source": 5,
+  "description": "Spanning two-column Table 1 with 2-level hierarchical headers (Objective Metrics -> Overall & Segment ranges; Subjective -> MOS), multi-row merged cells (rowspan=2 per model), arrows and ± confidence intervals; plus Table 2 with shaded category rows (colspan=4), multi-row groupings, and inline math equations.",
+  "tags": [],
+  "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/complex_tables/table_01/source.pdf",
+  "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/complex_tables/table_01/source.png",
+  "pymupdf_text_length": 4027
+}

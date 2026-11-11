@@ -1,0 +1,17 @@
+{
+  "sample_id": "font_02",
+  "category": "font_encoding_corruption",
+  "zotero_attachment_key": "EHH3HSN9",
+  "source_pdf_name": "Chen 等 - 2026 - Agogic Performance-Timed Music Tokens for LLM-Native Text-to-Symbolic-Music Generation.pdf",
+  "page_1based": 18,
+  "total_pages_in_source": 55,
+  "description": "Agogic p.18: TeXGyreTermesX字体导致Table 6表注与正文单词被<sub>粉碎",
+  "tags": [
+    "termes",
+    "sub_shattering",
+    "table"
+  ],
+  "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/font_encoding_corruption/font_02/source.pdf",
+  "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/font_encoding_corruption/font_02/source.png",
+  "pymupdf_text_length": 5259
+}

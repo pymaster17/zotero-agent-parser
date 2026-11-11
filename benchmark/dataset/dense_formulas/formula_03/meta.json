@@ -1,0 +1,13 @@
+{
+  "sample_id": "formula_03",
+  "category": "dense_formulas",
+  "zotero_attachment_key": "7IDEJIWA",
+  "source_pdf_name": "Landini 等 - 2024 - DiaPer End-to-End Neural Diarization with Perceiver-Based Attractors.pdf",
+  "page_1based": 3,
+  "total_pages_in_source": 16,
+  "description": "Dense multi-head attention matrix algebra, layer normalizations, transpose inner products, and multi-index superscripts/subscripts across 11 numbered equations",
+  "tags": [],
+  "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/dense_formulas/formula_03/source.pdf",
+  "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/dense_formulas/formula_03/source.png",
+  "pymupdf_text_length": 5326
+}

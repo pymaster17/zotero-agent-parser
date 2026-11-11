@@ -1,0 +1,13 @@
+{
+  "sample_id": "fig_04",
+  "category": "multicolumn_figures",
+  "zotero_attachment_key": "389G3CIB",
+  "source_pdf_name": "Cao 等 - 2023 - Spiking Denoising Diffusion Probabilistic Models.pdf",
+  "page_1based": 3,
+  "total_pages_in_source": 10,
+  "description": "Cross-column multi-module neural architecture diagram (Spiking DDPM & Spiking U-Net) with dense internal labels, formulas, and visual icons, followed by two-column text and differential equations.",
+  "tags": [],
+  "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/multicolumn_figures/fig_04/source.pdf",
+  "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/multicolumn_figures/fig_04/source.png",
+  "pymupdf_text_length": 3322
+}

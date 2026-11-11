@@ -1,0 +1,13 @@
+{
+  "sample_id": "algo_02",
+  "category": "algorithms_code",
+  "zotero_attachment_key": "4DHCIU4S",
+  "source_pdf_name": "Liu 等 - 2025 - RFWAVE MULTI-BAND RECTIFIED FLOW FOR AUDIO WAVEFORM RECONSTRUCTION.pdf",
+  "page_1based": 31,
+  "total_pages_in_source": 33,
+  "description": "Dual algorithm presentation on single page: formal LaTeX Algorithm 2 box with mathematical notation/Require/Ensure alongside a shaded Python implementation code block with line numbers, docstrings, and PyTorch operations.",
+  "tags": [],
+  "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/algorithms_code/algo_02/source.pdf",
+  "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/algorithms_code/algo_02/source.png",
+  "pymupdf_text_length": 1913
+}

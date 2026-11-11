@@ -1,0 +1,13 @@
+{
+  "sample_id": "algo_05",
+  "category": "algorithms_code",
+  "zotero_attachment_key": "86WPKWDT",
+  "source_pdf_name": "Wu 等 - 2025 - Qwen-Image Technical Report.pdf",
+  "page_1based": 13,
+  "total_pages_in_source": 46,
+  "description": "Formatted prompt box with pill title header, containing nested Markdown hierarchy (#, ##, 1., 2.) and an embedded JSON code block within the prompt float.",
+  "tags": [],
+  "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/algorithms_code/algo_05/source.pdf",
+  "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/algorithms_code/algo_05/source.png",
+  "pymupdf_text_length": 3533
+}

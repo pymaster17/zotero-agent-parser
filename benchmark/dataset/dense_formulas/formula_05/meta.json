@@ -1,0 +1,13 @@
+{
+  "sample_id": "formula_05",
+  "category": "dense_formulas",
+  "zotero_attachment_key": "295EYKWV",
+  "source_pdf_name": "Su 等 - 2026 - CapTalk Unified Voice Design for Single-Utterance and Dialogue Speech Generation.pdf",
+  "page_1based": 4,
+  "total_pages_in_source": 14,
+  "description": "Full-page two-column hierarchical variational Bayes with 12 numbered equations, Gaussian priors/posteriors, empirical KL expectations, and stop-gradient regression losses",
+  "tags": [],
+  "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/dense_formulas/formula_05/source.pdf",
+  "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/dense_formulas/formula_05/source.png",
+  "pymupdf_text_length": 5753
+}

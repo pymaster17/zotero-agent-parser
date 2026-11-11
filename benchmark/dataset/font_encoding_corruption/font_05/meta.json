@@ -1,0 +1,16 @@
+{
+  "sample_id": "font_05",
+  "category": "font_encoding_corruption",
+  "zotero_attachment_key": "L6FYP8HB",
+  "source_pdf_name": "Zheng 等 - 2023 - PIT Optimization of Dynamic Sparse Deep Learning Models via Permutation Invariant Transformation.pdf",
+  "page_1based": 1,
+  "total_pages_in_source": 17,
+  "description": "PIT p.1: Type1字体连字 fi/ff/fl 被损坏为控制字符 \\x1b/\\x1d (signi\\x1bcant, di\\x1derent)",
+  "tags": [
+    "ligature",
+    "control_char"
+  ],
+  "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/font_encoding_corruption/font_05/source.pdf",
+  "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/font_encoding_corruption/font_05/source.png",
+  "pymupdf_text_length": 5271
+}

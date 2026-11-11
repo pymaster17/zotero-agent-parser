@@ -1,2 +1,6 @@
 build/
 .DS_Store
+benchmark/previews/
+benchmark/__pycache__/
+benchmark/*.json
+

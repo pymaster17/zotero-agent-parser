@@ -1,0 +1,13 @@
+{
+  "sample_id": "table_04",
+  "category": "complex_tables",
+  "zotero_attachment_key": "5FUIUHVS",
+  "source_pdf_name": "Yang 等 - 2022 - Speech Representation Disentanglement with Adversarial Mutual Information Learning for One-shot Voic.pdf",
+  "page_1based": 4,
+  "total_pages_in_source": 5,
+  "description": "Full-width 10-column spanning table across two-column layout, featuring LaTeX math expressions in headers (loss functions w/o L_recon, L_MI, L_CLS), vertical column separator rule, dense numerical entries with ± confidence intervals, and bold best scores.",
+  "tags": [],
+  "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/complex_tables/table_04/source.pdf",
+  "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/complex_tables/table_04/source.png",
+  "pymupdf_text_length": 4696
+}

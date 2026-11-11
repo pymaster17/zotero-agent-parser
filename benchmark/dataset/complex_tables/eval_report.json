@@ -1,0 +1,248 @@
+{
+  "category": "complex_tables",
+  "samples": [
+    "table_01",
+    "table_02",
+    "table_03",
+    "table_04",
+    "table_05"
+  ],
+  "models": [
+    "mineru-vlm",
+    "paddle-vl-1.5",
+    "paddle-vl-1.6",
+    "mineru-pipeline",
+    "paddle-structure-v3"
+  ],
+  "sample_metadata": {
+    "table_01": {
+      "key": "5ZAHCFHC",
+      "page": 4,
+      "source_paper": "Lim et al. (2026), Speaking Longer Than Learned...",
+      "challenges": "Spanning 2-column Table 1 with 2-level hierarchical headers, rowspan=2 per model, ± intervals; plus Table 2 ablation with shaded colspan=4 headers, rowspan=3/4/5 groupings, inline math"
+    },
+    "table_02": {
+      "key": "6DJBF3K8",
+      "page": 23,
+      "source_paper": "Shi et al., SAM Audio: Segment Anything in Audio",
+      "challenges": "21-column wide spanning Table 10 with 2-level header (6 audio domains x 3 sub-columns), unicode checkmarks (✓) and crosses (✗), missing-value dashes, inline citations, bold summary row"
+    },
+    "table_03": {
+      "key": "5U2636KD",
+      "page": 7,
+      "source_paper": "Pang et al. (2024), Anchor-based Large Language Models",
+      "challenges": "Dual stacked sub-tables (a) Zero-shot & (b) Five-shot across 9 benchmarks (11 columns total), green/blue colored cell fills, dashed internal horizontal gridlines, math sub-metrics"
+    },
+    "table_04": {
+      "key": "5FUIUHVS",
+      "page": 4,
+      "source_paper": "Yang et al. (2022), Speech Representation Disentanglement...",
+      "challenges": "Full-width 10-column spanning table across two-column layout, LaTeX math expressions in headers (w/o L_recon*, L_MI*, L_CLS*), vertical separator rule, dense ± intervals, bold best numbers"
+    },
+    "table_05": {
+      "key": "7JJSGP8A",
+      "page": 3,
+      "source_paper": "Sun et al. (2025), LLaSO: A Foundational Framework...",
+      "challenges": "Dataset comparison table spanning top of page with 8 heterogeneous attribute columns, colored unicode checkmarks (✓) and crosses (✗), circled footnote numerals (①, ②, ③), approximate tildes (~)"
+    }
+  },
+  "per_sample_scores": {
+    "table_01": {
+      "mineru-vlm": {
+        "header_hierarchy": 10.0,
+        "cell_symbols": 10.0,
+        "caption_integrity": 9.8,
+        "overall": 9.9
+      },
+      "paddle-vl-1.5": {
+        "header_hierarchy": 9.5,
+        "cell_symbols": 9.5,
+        "caption_integrity": 9.5,
+        "overall": 9.5
+      },
+      "paddle-vl-1.6": {
+        "header_hierarchy": 8.5,
+        "cell_symbols": 9.0,
+        "caption_integrity": 9.5,
+        "overall": 9.0
+      },
+      "mineru-pipeline": {
+        "header_hierarchy": 4.0,
+        "cell_symbols": 3.0,
+        "caption_integrity": 8.0,
+        "overall": 4.5
+      },
+      "paddle-structure-v3": {
+        "header_hierarchy": 2.0,
+        "cell_symbols": 3.0,
+        "caption_integrity": 7.0,
+        "overall": 3.5
+      }
+    },
+    "table_02": {
+      "mineru-vlm": {
+        "header_hierarchy": 10.0,
+        "cell_symbols": 9.5,
+        "caption_integrity": 9.5,
+        "overall": 9.7
+      },
+      "paddle-vl-1.5": {
+        "header_hierarchy": 10.0,
+        "cell_symbols": 9.5,
+        "caption_integrity": 9.5,
+        "overall": 9.7
+      },
+      "paddle-vl-1.6": {
+        "header_hierarchy": 10.0,
+        "cell_symbols": 9.5,
+        "caption_integrity": 9.5,
+        "overall": 9.7
+      },
+      "mineru-pipeline": {
+        "header_hierarchy": 4.0,
+        "cell_symbols": 4.0,
+        "caption_integrity": 6.0,
+        "overall": 4.5
+      },
+      "paddle-structure-v3": {
+        "header_hierarchy": 2.0,
+        "cell_symbols": 2.0,
+        "caption_integrity": 4.0,
+        "overall": 2.5
+      }
+    },
+    "table_03": {
+      "mineru-vlm": {
+        "header_hierarchy": 9.5,
+        "cell_symbols": 9.5,
+        "caption_integrity": 9.6,
+        "overall": 9.5
+      },
+      "paddle-vl-1.5": {
+        "header_hierarchy": 7.5,
+        "cell_symbols": 7.0,
+        "caption_integrity": 9.0,
+        "overall": 7.8
+      },
+      "paddle-vl-1.6": {
+        "header_hierarchy": 7.0,
+        "cell_symbols": 6.5,
+        "caption_integrity": 9.0,
+        "overall": 7.5
+      },
+      "mineru-pipeline": {
+        "header_hierarchy": 6.0,
+        "cell_symbols": 6.5,
+        "caption_integrity": 7.5,
+        "overall": 6.7
+      },
+      "paddle-structure-v3": {
+        "header_hierarchy": 2.0,
+        "cell_symbols": 2.0,
+        "caption_integrity": 5.0,
+        "overall": 2.8
+      }
+    },
+    "table_04": {
+      "mineru-vlm": {
+        "header_hierarchy": 9.5,
+        "cell_symbols": 9.5,
+        "caption_integrity": 10.0,
+        "overall": 9.7
+      },
+      "paddle-vl-1.5": {
+        "header_hierarchy": 9.0,
+        "cell_symbols": 9.5,
+        "caption_integrity": 9.5,
+        "overall": 9.3
+      },
+      "paddle-vl-1.6": {
+        "header_hierarchy": 8.5,
+        "cell_symbols": 9.5,
+        "caption_integrity": 9.5,
+        "overall": 9.1
+      },
+      "mineru-pipeline": {
+        "header_hierarchy": 8.0,
+        "cell_symbols": 8.5,
+        "caption_integrity": 8.5,
+        "overall": 8.3
+      },
+      "paddle-structure-v3": {
+        "header_hierarchy": 1.0,
+        "cell_symbols": 1.0,
+        "caption_integrity": 4.0,
+        "overall": 1.8
+      }
+    },
+    "table_05": {
+      "paddle-vl-1.5": {
+        "header_hierarchy": 10.0,
+        "cell_symbols": 10.0,
+        "caption_integrity": 9.5,
+        "overall": 9.8
+      },
+      "paddle-vl-1.6": {
+        "header_hierarchy": 10.0,
+        "cell_symbols": 10.0,
+        "caption_integrity": 9.5,
+        "overall": 9.8
+      },
+      "mineru-vlm": {
+        "header_hierarchy": 10.0,
+        "cell_symbols": 8.5,
+        "caption_integrity": 9.4,
+        "overall": 9.3
+      },
+      "mineru-pipeline": {
+        "header_hierarchy": 8.5,
+        "cell_symbols": 6.0,
+        "caption_integrity": 9.0,
+        "overall": 7.5
+      },
+      "paddle-structure-v3": {
+        "header_hierarchy": 1.0,
+        "cell_symbols": 1.0,
+        "caption_integrity": 4.0,
+        "overall": 1.8
+      }
+    }
+  },
+  "average_scores": {
+    "mineru-vlm": {
+      "header_hierarchy": 9.8,
+      "cell_symbols": 9.4,
+      "caption_integrity": 9.66,
+      "overall": 9.62,
+      "rank": 1
+    },
+    "paddle-vl-1.5": {
+      "header_hierarchy": 9.2,
+      "cell_symbols": 9.1,
+      "caption_integrity": 9.4,
+      "overall": 9.22,
+      "rank": 2
+    },
+    "paddle-vl-1.6": {
+      "header_hierarchy": 8.8,
+      "cell_symbols": 8.9,
+      "caption_integrity": 9.4,
+      "overall": 9.02,
+      "rank": 3
+    },
+    "mineru-pipeline": {
+      "header_hierarchy": 6.1,
+      "cell_symbols": 5.6,
+      "caption_integrity": 7.8,
+      "overall": 6.3,
+      "rank": 4
+    },
+    "paddle-structure-v3": {
+      "header_hierarchy": 1.6,
+      "cell_symbols": 1.8,
+      "caption_integrity": 4.8,
+      "overall": 2.48,
+      "rank": 5
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "sample_id": "algo_01",
+  "category": "algorithms_code",
+  "zotero_attachment_key": "RBJEF8W4",
+  "source_pdf_name": "Han 等 - 2026 - Fish Audio Drama 3 Technical Report.pdf",
+  "page_1based": 27,
+  "total_pages_in_source": 30,
+  "description": "Two prompt listing floats (Figure 9 & Figure 10) featuring special control tokens (<|im_start|>, <|audio_separator|>, <|voice|>, <|endofturn|>), double curly braces templating, and prompt explanation text.",
+  "tags": [],
+  "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/algorithms_code/algo_01/source.pdf",
+  "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/algorithms_code/algo_01/source.png",
+  "pymupdf_text_length": 2625
+}

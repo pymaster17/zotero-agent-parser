@@ -1,0 +1,13 @@
+{
+  "sample_id": "algo_04",
+  "category": "algorithms_code",
+  "zotero_attachment_key": "5G7FPPPQ",
+  "source_pdf_name": "Wang 等 - 2026 - Melo A Production LLM-Powered Music Recommendation Agent.pdf",
+  "page_1based": 5,
+  "total_pages_in_source": 9,
+  "description": "Two-column paper containing Figure 4: an LLM agent reflective-retry execution trace with hierarchical indentation, multi-round plans, and diagnosis/hint key-values, placed alongside Table 1.",
+  "tags": [],
+  "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/algorithms_code/algo_04/source.pdf",
+  "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/algorithms_code/algo_04/source.png",
+  "pymupdf_text_length": 5698
+}

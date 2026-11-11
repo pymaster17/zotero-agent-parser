@@ -1,0 +1,13 @@
+{
+  "sample_id": "table_03",
+  "category": "complex_tables",
+  "zotero_attachment_key": "5U2636KD",
+  "source_pdf_name": "Pang 等 - 2024 - Anchor-based Large Language Models.pdf",
+  "page_1based": 7,
+  "total_pages_in_source": 19,
+  "description": "Stacked sub-tables (a) Zero-shot and (b) Five-shot across 9 benchmark columns, featuring colored cell background fills (green cache reduction %, blue speedup multipliers), dashed internal horizontal gridlines, and mathematical sub-metric rows.",
+  "tags": [],
+  "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/complex_tables/table_03/source.pdf",
+  "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/complex_tables/table_03/source.png",
+  "pymupdf_text_length": 3426
+}

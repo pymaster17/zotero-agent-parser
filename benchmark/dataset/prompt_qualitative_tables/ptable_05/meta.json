@@ -1,0 +1,16 @@
+{
+  "sample_id": "ptable_05",
+  "category": "prompt_qualitative_tables",
+  "zotero_attachment_key": "LUGMVXJC",
+  "source_pdf_name": "Wan 等 - 2025 - Wan Open and Advanced Large-Scale Video Generative Models.pdf",
+  "page_1based": 30,
+  "total_pages_in_source": 60,
+  "description": "Wan p.30: Table 7 (Win rate gap of I2V models) 高饱和度热力图着色数值表易被当成图片整表丢弃",
+  "tags": [
+    "heatmap_table",
+    "colored_cells"
+  ],
+  "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/prompt_qualitative_tables/ptable_05/source.pdf",
+  "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/prompt_qualitative_tables/ptable_05/source.png",
+  "pymupdf_text_length": 4007
+}

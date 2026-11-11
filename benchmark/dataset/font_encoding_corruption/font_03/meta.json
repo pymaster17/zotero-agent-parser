@@ -1,0 +1,16 @@
+{
+  "sample_id": "font_03",
+  "category": "font_encoding_corruption",
+  "zotero_attachment_key": "IUAKJWH7",
+  "source_pdf_name": "Song 等 - 2025 - Activation-wise Propagation A Universal Strategy to Break Timestep Constraints in Spiking Neural Ne.pdf",
+  "page_1based": 2,
+  "total_pages_in_source": 9,
+  "description": "Activation-wise Propagation p.2: Unicode数学斜体变量 [B, C, H, W] 与公式符号在文本层被替换为乱码 U+FFFD",
+  "tags": [
+    "unicode_math",
+    "ufffd_corruption"
+  ],
+  "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/font_encoding_corruption/font_03/source.pdf",
+  "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/font_encoding_corruption/font_03/source.png",
+  "pymupdf_text_length": 6709
+}

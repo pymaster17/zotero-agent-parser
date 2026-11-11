@@ -1,0 +1,127 @@
+{
+  "category": "dense_formulas",
+  "category_name": "密集数学公式与定理推导",
+  "samples": [
+    "formula_01",
+    "formula_02",
+    "formula_03",
+    "formula_04",
+    "formula_05"
+  ],
+  "models": [
+    "mineru-vlm",
+    "mineru-pipeline",
+    "paddle-vl-1.6",
+    "paddle-vl-1.5",
+    "paddle-structure-v3"
+  ],
+  "rankings": [
+    {
+      "rank": 1,
+      "model": "mineru-vlm",
+      "overall_score": 9.64,
+      "display_formula_score": 9.50,
+      "inline_math_score": 9.64,
+      "reading_order_score": 9.78,
+      "verdict": "S-Tier (Top Performer): Outstanding mathematical parsing with visual OCR. Preserves complete equation tags (\\tag{...}), precise multi-line alignments, clean inline LaTeX, and eliminates digital PDF font-encoding artifacts."
+    },
+    {
+      "rank": 2,
+      "model": "mineru-pipeline",
+      "overall_score": 9.30,
+      "display_formula_score": 9.08,
+      "inline_math_score": 9.04,
+      "reading_order_score": 9.78,
+      "verdict": "A-Tier: Highly reliable. Preserves most equation tags and multi-line equations, eliminates corrupted font-encoding characters with is_ocr: true, with minor punctuation artifacts in piecewise branches and rare symbol substitutions."
+    },
+    {
+      "rank": 3,
+      "model": "paddle-vl-1.6",
+      "overall_score": 7.55,
+      "display_formula_score": 6.18,
+      "inline_math_score": 8.32,
+      "reading_order_score": 8.16,
+      "verdict": "B-Tier: Decent LaTeX syntax quality, but systematically stripped out ALL equation numbers ((1)-(16)) across all samples, and exhibited a reading order inversion bug in formula_02."
+    },
+    {
+      "rank": 4,
+      "model": "paddle-vl-1.5",
+      "overall_score": 7.38,
+      "display_formula_score": 6.06,
+      "inline_math_score": 7.92,
+      "reading_order_score": 8.16,
+      "verdict": "B-Tier: Similar to 1.6 with complete equation number loss and the formula_02 reading order inversion, with slightly more frequent subscript/superscript drops."
+    },
+    {
+      "rank": 5,
+      "model": "paddle-structure-v3",
+      "overall_score": 5.47,
+      "display_formula_score": 4.24,
+      "inline_math_score": 4.96,
+      "reading_order_score": 7.20,
+      "verdict": "C-Tier: Severe LaTeX corruptions, absurd nested array structures, hallucinated accents (\\hat{(}, \\dot{\\imath}s, \\vec{D}), and lost equation numbers."
+    }
+  ],
+  "per_sample_scores": {
+    "formula_01": {
+      "key": "8CFPV7EW",
+      "page": 16,
+      "description": "Appendix formal theorem restatement and multi-step analytical proof with labeled bounds, vector-matrix transposes, summation over sets, and expectation algebra",
+      "scores": {
+        "mineru-vlm": { "display": 9.7, "inline": 9.6, "order": 9.8, "total": 9.70 },
+        "mineru-pipeline": { "display": 9.3, "inline": 9.2, "order": 9.8, "total": 9.43 },
+        "paddle-vl-1.6": { "display": 6.0, "inline": 8.6, "order": 8.5, "total": 7.70 },
+        "paddle-vl-1.5": { "display": 5.8, "inline": 8.0, "order": 8.5, "total": 7.43 },
+        "paddle-structure-v3": { "display": 3.5, "inline": 4.5, "order": 7.5, "total": 5.17 }
+      }
+    },
+    "formula_02": {
+      "key": "4KSUUFMX",
+      "page": 3,
+      "description": "Dense two-column generative diffusion derivations with multi-line variational bounds, product series, KL divergence, and multinomial categorical posteriors with Hadamard products",
+      "scores": {
+        "mineru-vlm": { "display": 9.6, "inline": 9.8, "order": 9.8, "total": 9.73 },
+        "mineru-pipeline": { "display": 8.8, "inline": 9.1, "order": 9.8, "total": 9.23 },
+        "paddle-vl-1.6": { "display": 6.0, "inline": 8.2, "order": 6.0, "total": 6.73 },
+        "paddle-vl-1.5": { "display": 6.0, "inline": 8.0, "order": 6.0, "total": 6.67 },
+        "paddle-structure-v3": { "display": 5.0, "inline": 6.5, "order": 7.8, "total": 6.43 }
+      }
+    },
+    "formula_03": {
+      "key": "7IDEJIWA",
+      "page": 3,
+      "description": "Dense multi-head attention matrix algebra, layer normalizations, transpose inner products, and multi-index superscripts/subscripts across 11 numbered equations",
+      "scores": {
+        "mineru-vlm": { "display": 9.0, "inline": 9.5, "order": 9.8, "total": 9.43 },
+        "mineru-pipeline": { "display": 8.8, "inline": 8.5, "order": 9.8, "total": 9.03 },
+        "paddle-vl-1.6": { "display": 6.2, "inline": 8.2, "order": 9.0, "total": 7.80 },
+        "paddle-vl-1.5": { "display": 6.0, "inline": 7.8, "order": 9.0, "total": 7.60 },
+        "paddle-structure-v3": { "display": 4.5, "inline": 4.8, "order": 7.0, "total": 5.43 }
+      }
+    },
+    "formula_04": {
+      "key": "3FFZC4N5",
+      "page": 5,
+      "description": "Multi-branch piecewise case functions with large braces, Lemma with improper expectation integrals, defined operators, and function compositions",
+      "scores": {
+        "mineru-vlm": { "display": 9.6, "inline": 9.7, "order": 9.7, "total": 9.67 },
+        "mineru-pipeline": { "display": 9.2, "inline": 8.8, "order": 9.7, "total": 9.23 },
+        "paddle-vl-1.6": { "display": 6.5, "inline": 8.2, "order": 8.5, "total": 7.73 },
+        "paddle-vl-1.5": { "display": 6.5, "inline": 8.0, "order": 8.5, "total": 7.67 },
+        "paddle-structure-v3": { "display": 4.0, "inline": 4.0, "order": 6.5, "total": 4.83 }
+      }
+    },
+    "formula_05": {
+      "key": "295EYKWV",
+      "page": 4,
+      "description": "Full-page two-column hierarchical variational Bayes with 12 numbered equations, Gaussian priors/posteriors, empirical KL expectations, and stop-gradient regression losses",
+      "scores": {
+        "mineru-vlm": { "display": 9.6, "inline": 9.6, "order": 9.8, "total": 9.67 },
+        "mineru-pipeline": { "display": 9.3, "inline": 9.6, "order": 9.8, "total": 9.57 },
+        "paddle-vl-1.6": { "display": 6.2, "inline": 8.4, "order": 8.8, "total": 7.80 },
+        "paddle-vl-1.5": { "display": 6.0, "inline": 7.8, "order": 8.8, "total": 7.53 },
+        "paddle-structure-v3": { "display": 4.2, "inline": 5.0, "order": 7.2, "total": 5.47 }
+      }
+    }
+  }
+}

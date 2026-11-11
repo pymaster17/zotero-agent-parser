@@ -1,0 +1,197 @@
+{
+  "category": "font_encoding_corruption",
+  "model_averages": {
+    "mineru-vlm": 9.7,
+    "paddle-vl-1.6": 9.68,
+    "paddle-vl-1.5": 9.64,
+    "mineru-pipeline": 9.24,
+    "paddle-structure-v3": 8.34
+  },
+  "per_sample_scores": {
+    "font_01": {
+      "mineru-vlm": {
+        "word_integrity": 10.0,
+        "math_variable_fidelity": 10.0,
+        "layout_structure": 8.5,
+        "overall": 9.7,
+        "notes": "开启is_ocr: true后完全绕过XCharter文本层基线位移缺陷，0处<sub>污染，全文字词完整（We present, compute-efficient），数字、比例及引用上标$^{1}$还原准确，效果追平paddle-vl-1.5。"
+      },
+      "mineru-pipeline": {
+        "word_integrity": 10.0,
+        "math_variable_fidelity": 9.5,
+        "layout_structure": 8.5,
+        "overall": 9.5,
+        "notes": "开启is_ocr: true后完全绕过XCharter文本层基线位移缺陷，0处<sub>污染，正文单词100%连贯，定量与百分比完整，引用上标采用Unicode¹还原准确。"
+      },
+      "paddle-vl-1.5": {
+        "word_integrity": 10.0,
+        "math_variable_fidelity": 10.0,
+        "layout_structure": 8.5,
+        "overall": 9.7,
+        "notes": "纯视觉OCR路径完全免疫XCharter字体层基线位移，0处<sub>污染，全文字词完整（We present, compute-efficient），数字、比例及引用上标$^{1}$还原准确。"
+      },
+      "paddle-vl-1.6": {
+        "word_integrity": 10.0,
+        "math_variable_fidelity": 10.0,
+        "layout_structure": 8.5,
+        "overall": 9.7,
+        "notes": "同1.5模型，视觉端到端识别彻底消除虚假下标，正文字词与标点无瑕疵，标题、段落排版规范。"
+      },
+      "paddle-structure-v3": {
+        "word_integrity": 9.0,
+        "math_variable_fidelity": 9.0,
+        "layout_structure": 7.5,
+        "overall": 8.7,
+        "notes": "0处<sub>污染，无字体编码缺陷。字词完整但在部分字符连接处有粘连（如Gemini 1.5Flash、training,distillation），标题带多余尾随空格。"
+      }
+    },
+    "font_02": {
+      "mineru-vlm": {
+        "word_integrity": 10.0,
+        "math_variable_fidelity": 9.5,
+        "layout_structure": 8.0,
+        "overall": 9.4,
+        "notes": "开启is_ocr彻底消除322处降部假下标粉碎，特殊符号<PAD>, <BOS>, <EOS>, <BAR>完好，数学变量$(k+1)\\tau$转换为高质量LaTeX，MIDI事件与Token序列使用代码块包裹清晰呈现。"
+      },
+      "mineru-pipeline": {
+        "word_integrity": 10.0,
+        "math_variable_fidelity": 8.0,
+        "layout_structure": 7.5,
+        "overall": 8.7,
+        "notes": "开启is_ocr彻底消除335处假下标，正文与特殊符号完好；数学变量保持为Unicode字符（(k+1)τ与TSHIFTk），Table 6为带下划线转义的行交错文本。"
+      },
+      "paddle-vl-1.5": {
+        "word_integrity": 10.0,
+        "math_variable_fidelity": 9.5,
+        "layout_structure": 7.5,
+        "overall": 9.3,
+        "notes": "0处<sub>粉碎，双栏阅读顺序准确；数学变量完美保留为LaTeX（$(k+1)\\tau$, $\\tau=10$ ms, $\\tau/2=5$ ms）；Table 6作为多行文本清晰呈现但未输出标准Markdown表格语法。"
+      },
+      "paddle-vl-1.6": {
+        "word_integrity": 10.0,
+        "math_variable_fidelity": 9.5,
+        "layout_structure": 7.5,
+        "overall": 9.3,
+        "notes": "0处<sub>粉碎，字词完好；公式与特殊符号（<BOS>, <EOS>, <PAD>）与希腊字母tau均准确转换为LaTeX；Table 6结构化展现规整。"
+      },
+      "paddle-structure-v3": {
+        "word_integrity": 8.0,
+        "math_variable_fidelity": 7.5,
+        "layout_structure": 7.0,
+        "overall": 7.6,
+        "notes": "成功识别Table 6为HTML表格，但跨行单元格内容与右侧Token字符串存在错位混杂；部分公式与文本紧密粘连缺失空格（如TSHIFTk, with$\\tau{=}10$ms）。"
+      }
+    },
+    "font_03": {
+      "mineru-vlm": {
+        "word_integrity": 10.0,
+        "math_variable_fidelity": 10.0,
+        "layout_structure": 9.0,
+        "overall": 9.8,
+        "notes": "强制纯视觉OCR彻底根除了23处U+FFFD乱码，多维张量变量$[B, C, H, W]$、$[T, B, C, H, W]$、点云矩阵$P \\in \\mathbb{R}^{N \\times D}$及时间步T完全恢复为标准LaTeX，连字effectively拼写完美。"
+      },
+      "mineru-pipeline": {
+        "word_integrity": 10.0,
+        "math_variable_fidelity": 9.0,
+        "layout_structure": 8.5,
+        "overall": 9.3,
+        "notes": "视觉OCR彻底清除了23处U+FFFD乱码，多维张量变量[B, C, H, W]、[T, B, C, H, W]与时间步T全部正确保留，连字effectively完整无缺。"
+      },
+      "paddle-vl-1.5": {
+        "word_integrity": 10.0,
+        "math_variable_fidelity": 10.0,
+        "layout_structure": 9.0,
+        "overall": 9.8,
+        "notes": "0处乱码，完美识别并以LaTeX形式输出$[B, C, H, W]$、$[T, B, C, H, W]$、$P \\in \\mathbb{R}^{N \\times D}$、$(x, y)$与$t$；effectively连字拼写正确；双栏与项目符号列表清晰规范。"
+      },
+      "paddle-vl-1.6": {
+        "word_integrity": 10.0,
+        "math_variable_fidelity": 10.0,
+        "layout_structure": 9.0,
+        "overall": 9.8,
+        "notes": "展现出顶级的数学符号视觉解析能力，所有数学斜体字母无遗漏全部恢复为标准LaTeX表达式，布局结构优美。"
+      },
+      "paddle-structure-v3": {
+        "word_integrity": 8.5,
+        "math_variable_fidelity": 8.0,
+        "layout_structure": 7.5,
+        "overall": 8.1,
+        "notes": "0处乱码，成功辨认出B, C, H, W等字母，但多数作为普通ASCII字符输出未加上LaTeX定界符；第2条项目符号缺失无序列表前缀破折号。"
+      }
+    },
+    "font_04": {
+      "mineru-vlm": {
+        "word_integrity": 10.0,
+        "math_variable_fidelity": 10.0,
+        "layout_structure": 9.0,
+        "overall": 9.8,
+        "notes": "彻底消除13处U+FFFD乱码与5处假下标，连字Diffwave/differences/diffusion全部保留双f；扩散状态$x_0, x_T, \\alpha_{1:T}, \\epsilon, \\tau, S, \\theta$与公式(1)-(4)推导链完全保真并使用标准\\mathcal{N}。"
+      },
+      "mineru-pipeline": {
+        "word_integrity": 10.0,
+        "math_variable_fidelity": 8.5,
+        "layout_structure": 8.5,
+        "overall": 9.1,
+        "notes": "彻底消除13处U+FFFD乱码与5处假下标，连字Diffwave/differences/diffusion全部保留双f；公式(1)-(4)基本还原，个别行内变量为纯文本。"
+      },
+      "paddle-vl-1.5": {
+        "word_integrity": 10.0,
+        "math_variable_fidelity": 9.5,
+        "layout_structure": 9.0,
+        "overall": 9.6,
+        "notes": "0处乱码，连字双写ff完整无缺（Diffwave, differences, diffusion）；行内数学变量$x_0, x_T, \\alpha_{1:T}, \\epsilon, \\tau, S$均准确恢复；公式(1)-(4)的LaTeX质量高（个别行内x_t被转为x_T）。"
+      },
+      "paddle-vl-1.6": {
+        "word_integrity": 10.0,
+        "math_variable_fidelity": 10.0,
+        "layout_structure": 9.0,
+        "overall": 9.8,
+        "notes": "表现近乎完美：修复了1.5中x_t的小瑕疵，正态分布符号使用标准\\mathcal{N}，4组公式推导与行内文字变量无缝衔接。"
+      },
+      "paddle-structure-v3": {
+        "word_integrity": 8.5,
+        "math_variable_fidelity": 8.0,
+        "layout_structure": 8.0,
+        "overall": 8.2,
+        "notes": "0处乱码，成功保留变量字符与公式，但行内公式与上下文有排版粘连（如$x_{0}$to, variable ∈ in），阅读流畅性稍弱。"
+      }
+    },
+    "font_05": {
+      "mineru-vlm": {
+        "word_integrity": 10.0,
+        "math_variable_fidelity": 10.0,
+        "layout_structure": 9.0,
+        "overall": 9.8,
+        "notes": "视觉OCR彻底阻断了Type1字体私有槽的控制字符泄漏，\\x1b与\\x1d出现次数降至0；significant/pre-defined/configuration/first finds/different/effectively/fine-grained连字全部正确识别。"
+      },
+      "mineru-pipeline": {
+        "word_integrity": 10.0,
+        "math_variable_fidelity": 9.5,
+        "layout_structure": 9.0,
+        "overall": 9.6,
+        "notes": "视觉OCR彻底阻断Type1字体私有槽泄漏，\\x1b与\\x1d降为0；significant/pre-defined/configuration/first finds/different/effectively/finegrained连字识别完整。"
+      },
+      "paddle-vl-1.5": {
+        "word_integrity": 10.0,
+        "math_variable_fidelity": 10.0,
+        "layout_structure": 9.0,
+        "overall": 9.8,
+        "notes": "0处控制字符泄露；视觉模型直接识别字母像素，fi/ff/fl连字全部完美还原（significant, pre-defined, configuration, first finds, different, effectively, fine-grained）；ACM双栏布局阅读流解析正确。"
+      },
+      "paddle-vl-1.6": {
+        "word_integrity": 10.0,
+        "math_variable_fidelity": 10.0,
+        "layout_structure": 9.0,
+        "overall": 9.8,
+        "notes": "字词完整度100%，完全免受Type1字体私有编码槽的干扰，段落、标题与作者星号脚注还原规范。"
+      },
+      "paddle-structure-v3": {
+        "word_integrity": 9.0,
+        "math_variable_fidelity": 9.5,
+        "layout_structure": 8.5,
+        "overall": 9.1,
+        "notes": "0处控制字符，连字还原良好；finegrained未保留连字符，标题中存在连续空格，整体版面与可读性优良。"
+      }
+    }
+  }
+}

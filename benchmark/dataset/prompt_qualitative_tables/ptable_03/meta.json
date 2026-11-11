@@ -1,0 +1,16 @@
+{
+  "sample_id": "ptable_03",
+  "category": "prompt_qualitative_tables",
+  "zotero_attachment_key": "4UB6GPAG",
+  "source_pdf_name": "Zhuo 等 - 2024 - LyricWhiz Robust Multilingual Zero-shot Lyrics Transcription by Whispering to ChatGPT.pdf",
+  "page_1based": 4,
+  "total_pages_in_source": 9,
+  "description": "LyricWhiz p.4: Table 1 (Instruction prompt for GPT-4 contextualized post-processing) 含JSON示例的Prompt表",
+  "tags": [
+    "prompt_table",
+    "json_in_table"
+  ],
+  "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/prompt_qualitative_tables/ptable_03/source.pdf",
+  "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/prompt_qualitative_tables/ptable_03/source.png",
+  "pymupdf_text_length": 6328
+}

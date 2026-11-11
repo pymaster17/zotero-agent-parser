@@ -1,0 +1,16 @@
+{
+  "sample_id": "ptable_04",
+  "category": "prompt_qualitative_tables",
+  "zotero_attachment_key": "5XM2D6BH",
+  "source_pdf_name": "Yuan 等 - 2025 - YuE Scaling Open Foundation Models for Long-Form Music Generation.pdf",
+  "page_1based": 12,
+  "total_pages_in_source": 53,
+  "description": "YuE p.12: Table 2 (Decomposition of Lyrics-to-Song Generation Capabilities) 多栏定性长文本对比表易被拆散丢行",
+  "tags": [
+    "qualitative_table",
+    "text_heavy"
+  ],
+  "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/prompt_qualitative_tables/ptable_04/source.pdf",
+  "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/prompt_qualitative_tables/ptable_04/source.png",
+  "pymupdf_text_length": 3918
+}

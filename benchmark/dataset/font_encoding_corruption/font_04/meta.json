@@ -1,0 +1,17 @@
+{
+  "sample_id": "font_04",
+  "category": "font_encoding_corruption",
+  "zotero_attachment_key": "6RLTVTTK",
+  "source_pdf_name": "Dai 等 - 2024 - ExpressiveSinger Multilingual and Multi-Style Score-based Singing Voice Synthesis with Expressive P.pdf",
+  "page_1based": 4,
+  "total_pages_in_source": 10,
+  "description": "ExpressiveSinger p.4: 密集行内Unicode数学变量 x_0, x_T, alpha_t 在非OCR模式下丢失为乱码 U+FFFD",
+  "tags": [
+    "unicode_math",
+    "ufffd_corruption",
+    "diffusion"
+  ],
+  "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/font_encoding_corruption/font_04/source.pdf",
+  "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/font_encoding_corruption/font_04/source.png",
+  "pymupdf_text_length": 5222
+}

@@ -1,0 +1,13 @@
+{
+  "sample_id": "fig_01",
+  "category": "multicolumn_figures",
+  "zotero_attachment_key": "5FUIUHVS",
+  "source_pdf_name": "Yang 等 - 2022 - Speech Representation Disentanglement with Adversarial Mutual Information Learning for One-shot Voic.pdf",
+  "page_1based": 2,
+  "total_pages_in_source": 5,
+  "description": "Symmetric dual-column independent figures at column tops (Fig 1 on left, Fig 2 on right) with individual column-width captions, followed by two columns of dense text and 7 numbered equations.",
+  "tags": [],
+  "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/multicolumn_figures/fig_01/source.pdf",
+  "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/multicolumn_figures/fig_01/source.png",
+  "pymupdf_text_length": 4550
+}

@@ -1,0 +1,16 @@
+{
+  "sample_id": "ptable_02",
+  "category": "prompt_qualitative_tables",
+  "zotero_attachment_key": "4EU3PNSQ",
+  "source_pdf_name": "Fu 等 - 2024 - VITA Towards Open-Source Interactive Omni Multimodal LLM.pdf",
+  "page_1based": 6,
+  "total_pages_in_source": 13,
+  "description": "VITA p.6: Table 2 (System prompts for image/video/text input) 带底色多行System Prompt大表",
+  "tags": [
+    "prompt_table",
+    "shaded_rows"
+  ],
+  "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/prompt_qualitative_tables/ptable_02/source.pdf",
+  "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/prompt_qualitative_tables/ptable_02/source.png",
+  "pymupdf_text_length": 4792
+}

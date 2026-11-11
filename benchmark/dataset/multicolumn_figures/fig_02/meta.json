@@ -1,0 +1,13 @@
+{
+  "sample_id": "fig_02",
+  "category": "multicolumn_figures",
+  "zotero_attachment_key": "5RA5D7FA",
+  "source_pdf_name": "(PDF) Latent Space Regularization for Explicit Control of Musical Attributes.pdf",
+  "page_1based": 3,
+  "total_pages_in_source": 4,
+  "description": "Side-by-side 8-panel subfigure grids (Fig 1 and Fig 2, 16 subplots total) at column tops, plus an embedded musical score figure (Fig 3) in the right column, wrapped by two-column text and bottom footnotes.",
+  "tags": [],
+  "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/multicolumn_figures/fig_02/source.pdf",
+  "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/multicolumn_figures/fig_02/source.png",
+  "pymupdf_text_length": 4056
+}

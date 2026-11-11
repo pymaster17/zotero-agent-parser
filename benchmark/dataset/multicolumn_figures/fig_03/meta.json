@@ -1,0 +1,13 @@
+{
+  "sample_id": "fig_03",
+  "category": "multicolumn_figures",
+  "zotero_attachment_key": "75VA93HX",
+  "source_pdf_name": "Ren 等 - 2022 - Revisiting Over-Smoothness in Text to Speech.pdf",
+  "page_1based": 5,
+  "total_pages_in_source": 16,
+  "description": "Two stacked cross-column multi-panel figures (Fig 4 with 4 subgraphs + Fig 5 with 5 spectrograms) spanning full width, followed by a two-column layout embedding a single-column formatted data table (Table 2).",
+  "tags": [],
+  "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/multicolumn_figures/fig_03/source.pdf",
+  "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/multicolumn_figures/fig_03/source.png",
+  "pymupdf_text_length": 3182
+}

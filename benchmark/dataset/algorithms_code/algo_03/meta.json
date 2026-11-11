@@ -1,0 +1,13 @@
+{
+  "sample_id": "algo_03",
+  "category": "algorithms_code",
+  "zotero_attachment_key": "3CZYPMYR",
+  "source_pdf_name": "Zhao 等 - 2025 - CoMelSinger Discrete Token-Based Zero-Shot Singing Synthesis With Structured Melody Control and Gui.pdf",
+  "page_1based": 7,
+  "total_pages_in_source": 13,
+  "description": "Two-column layout containing a dense 25-step Algorithm 1 float with bold stage subheaders (Forward pass, Contrastive losses, Mask prediction) and vector math, placed alongside heavy display equations in the opposite column.",
+  "tags": [],
+  "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/algorithms_code/algo_03/source.pdf",
+  "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/algorithms_code/algo_03/source.png",
+  "pymupdf_text_length": 5296
+}

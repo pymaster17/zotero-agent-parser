@@ -1,0 +1,16 @@
+{
+  "sample_id": "font_01",
+  "category": "font_encoding_corruption",
+  "zotero_attachment_key": "ZUWWNPDZ",
+  "source_pdf_name": "Team 等 - 2024 - Gemini 1.5 Unlocking multimodal understanding across millions of tokens of context.pdf",
+  "page_1based": 1,
+  "total_pages_in_source": 154,
+  "description": "Gemini 1.5 p.1: XCharter字体导致全页正文单词被假下标<sub>粉碎 (W<sub>e presen</sub>t)",
+  "tags": [
+    "xcharter",
+    "sub_shattering"
+  ],
+  "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/font_encoding_corruption/font_01/source.pdf",
+  "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/font_encoding_corruption/font_01/source.png",
+  "pymupdf_text_length": 3500
+}

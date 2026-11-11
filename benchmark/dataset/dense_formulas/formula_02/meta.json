@@ -1,0 +1,13 @@
+{
+  "sample_id": "formula_02",
+  "category": "dense_formulas",
+  "zotero_attachment_key": "4KSUUFMX",
+  "source_pdf_name": "He 等 - 2023 - RMSSinger Realistic-Music-Score based Singing Voice Synthesis.pdf",
+  "page_1based": 3,
+  "total_pages_in_source": 11,
+  "description": "Dense two-column generative diffusion derivations with multi-line variational bounds, product series, KL divergence, and multinomial categorical posteriors with Hadamard products",
+  "tags": [],
+  "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/dense_formulas/formula_02/source.pdf",
+  "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/dense_formulas/formula_02/source.png",
+  "pymupdf_text_length": 3652
+}

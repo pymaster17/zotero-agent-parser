@@ -1,0 +1,642 @@
+[
+  {
+    "sample_id": "algo_01",
+    "category": "algorithms_code",
+    "zotero_attachment_key": "RBJEF8W4",
+    "source_pdf_name": "Han 等 - 2026 - Fish Audio Drama 3 Technical Report.pdf",
+    "page_1based": 27,
+    "description": "Two prompt listing floats (Figure 9 & Figure 10) featuring special control tokens (<|im_start|>, <|audio_separator|>, <|voice|>, <|endofturn|>), double curly braces templating, and prompt explanation text.",
+    "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/algorithms_code/algo_01/source.pdf",
+    "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/algorithms_code/algo_01/source.png",
+    "outputs": {
+      "mineru-vlm": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/algorithms_code/algo_01/outputs/mineru-vlm.md",
+        "chars": 2243
+      },
+      "mineru-pipeline": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/algorithms_code/algo_01/outputs/mineru-pipeline.md",
+        "chars": 2236
+      },
+      "paddle-vl-1.5": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/algorithms_code/algo_01/outputs/paddle-vl-1.5.md",
+        "chars": 2643
+      },
+      "paddle-vl-1.6": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/algorithms_code/algo_01/outputs/paddle-vl-1.6.md",
+        "chars": 2700
+      },
+      "paddle-structure-v3": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/algorithms_code/algo_01/outputs/paddle-structure-v3.md",
+        "chars": 2676
+      }
+    }
+  },
+  {
+    "sample_id": "algo_02",
+    "category": "algorithms_code",
+    "zotero_attachment_key": "4DHCIU4S",
+    "source_pdf_name": "Liu 等 - 2025 - RFWAVE MULTI-BAND RECTIFIED FLOW FOR AUDIO WAVEFORM RECONSTRUCTION.pdf",
+    "page_1based": 31,
+    "description": "Dual algorithm presentation on single page: formal LaTeX Algorithm 2 box with mathematical notation/Require/Ensure alongside a shaded Python implementation code block with line numbers, docstrings, and PyTorch operations.",
+    "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/algorithms_code/algo_02/source.pdf",
+    "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/algorithms_code/algo_02/source.png",
+    "outputs": {
+      "mineru-vlm": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/algorithms_code/algo_02/outputs/mineru-vlm.md",
+        "chars": 2306
+      },
+      "mineru-pipeline": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/algorithms_code/algo_02/outputs/mineru-pipeline.md",
+        "chars": 2449
+      },
+      "paddle-vl-1.5": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/algorithms_code/algo_02/outputs/paddle-vl-1.5.md",
+        "chars": 2143
+      },
+      "paddle-vl-1.6": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/algorithms_code/algo_02/outputs/paddle-vl-1.6.md",
+        "chars": 2153
+      },
+      "paddle-structure-v3": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/algorithms_code/algo_02/outputs/paddle-structure-v3.md",
+        "chars": 1695
+      }
+    }
+  },
+  {
+    "sample_id": "algo_03",
+    "category": "algorithms_code",
+    "zotero_attachment_key": "3CZYPMYR",
+    "source_pdf_name": "Zhao 等 - 2025 - CoMelSinger Discrete Token-Based Zero-Shot Singing Synthesis With Structured Melody Control and Gui.pdf",
+    "page_1based": 7,
+    "description": "Two-column layout containing a dense 25-step Algorithm 1 float with bold stage subheaders (Forward pass, Contrastive losses, Mask prediction) and vector math, placed alongside heavy display equations in the opposite column.",
+    "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/algorithms_code/algo_03/source.pdf",
+    "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/algorithms_code/algo_03/source.png",
+    "outputs": {
+      "mineru-vlm": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/algorithms_code/algo_03/outputs/mineru-vlm.md",
+        "chars": 7913
+      },
+      "mineru-pipeline": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/algorithms_code/algo_03/outputs/mineru-pipeline.md",
+        "chars": 8630
+      },
+      "paddle-vl-1.5": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/algorithms_code/algo_03/outputs/paddle-vl-1.5.md",
+        "chars": 7248
+      },
+      "paddle-vl-1.6": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/algorithms_code/algo_03/outputs/paddle-vl-1.6.md",
+        "chars": 7250
+      },
+      "paddle-structure-v3": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/algorithms_code/algo_03/outputs/paddle-structure-v3.md",
+        "chars": 5818
+      }
+    }
+  },
+  {
+    "sample_id": "algo_04",
+    "category": "algorithms_code",
+    "zotero_attachment_key": "5G7FPPPQ",
+    "source_pdf_name": "Wang 等 - 2026 - Melo A Production LLM-Powered Music Recommendation Agent.pdf",
+    "page_1based": 5,
+    "description": "Two-column paper containing Figure 4: an LLM agent reflective-retry execution trace with hierarchical indentation, multi-round plans, and diagnosis/hint key-values, placed alongside Table 1.",
+    "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/algorithms_code/algo_04/source.pdf",
+    "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/algorithms_code/algo_04/source.png",
+    "outputs": {
+      "mineru-vlm": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/algorithms_code/algo_04/outputs/mineru-vlm.md",
+        "chars": 5708
+      },
+      "mineru-pipeline": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/algorithms_code/algo_04/outputs/mineru-pipeline.md",
+        "chars": 5753
+      },
+      "paddle-vl-1.5": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/algorithms_code/algo_04/outputs/paddle-vl-1.5.md",
+        "chars": 5046
+      },
+      "paddle-vl-1.6": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/algorithms_code/algo_04/outputs/paddle-vl-1.6.md",
+        "chars": 5044
+      },
+      "paddle-structure-v3": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/algorithms_code/algo_04/outputs/paddle-structure-v3.md",
+        "chars": 6298
+      }
+    }
+  },
+  {
+    "sample_id": "algo_05",
+    "category": "algorithms_code",
+    "zotero_attachment_key": "86WPKWDT",
+    "source_pdf_name": "Wu 等 - 2025 - Qwen-Image Technical Report.pdf",
+    "page_1based": 13,
+    "description": "Formatted prompt box with pill title header, containing nested Markdown hierarchy (#, ##, 1., 2.) and an embedded JSON code block within the prompt float.",
+    "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/algorithms_code/algo_05/source.pdf",
+    "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/algorithms_code/algo_05/source.png",
+    "outputs": {
+      "mineru-vlm": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/algorithms_code/algo_05/outputs/mineru-vlm.md",
+        "chars": 2468
+      },
+      "mineru-pipeline": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/algorithms_code/algo_05/outputs/mineru-pipeline.md",
+        "chars": 2472
+      },
+      "paddle-vl-1.5": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/algorithms_code/algo_05/outputs/paddle-vl-1.5.md",
+        "chars": 2444
+      },
+      "paddle-vl-1.6": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/algorithms_code/algo_05/outputs/paddle-vl-1.6.md",
+        "chars": 2444
+      },
+      "paddle-structure-v3": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/algorithms_code/algo_05/outputs/paddle-structure-v3.md",
+        "chars": 2454
+      }
+    }
+  },
+  {
+    "sample_id": "table_01",
+    "category": "complex_tables",
+    "zotero_attachment_key": "5ZAHCFHC",
+    "source_pdf_name": "Lim 等 - 2026 - Speaking Longer Than Learned Training-Free Long-Form Generation for Full-Stream Text-to-Speech.pdf",
+    "page_1based": 4,
+    "description": "Spanning two-column Table 1 with 2-level hierarchical headers (Objective Metrics -> Overall & Segment ranges; Subjective -> MOS), multi-row merged cells (rowspan=2 per model), arrows and ± confidence intervals; plus Table 2 with shaded category rows (colspan=4), multi-row groupings, and inline math equations.",
+    "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/complex_tables/table_01/source.pdf",
+    "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/complex_tables/table_01/source.png",
+    "outputs": {
+      "mineru-vlm": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/complex_tables/table_01/outputs/mineru-vlm.md",
+        "chars": 6269
+      },
+      "mineru-pipeline": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/complex_tables/table_01/outputs/mineru-pipeline.md",
+        "chars": 6764
+      },
+      "paddle-vl-1.5": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/complex_tables/table_01/outputs/paddle-vl-1.5.md",
+        "chars": 6417
+      },
+      "paddle-vl-1.6": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/complex_tables/table_01/outputs/paddle-vl-1.6.md",
+        "chars": 6426
+      },
+      "paddle-structure-v3": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/complex_tables/table_01/outputs/paddle-structure-v3.md",
+        "chars": 6136
+      }
+    }
+  },
+  {
+    "sample_id": "table_02",
+    "category": "complex_tables",
+    "zotero_attachment_key": "6DJBF3K8",
+    "source_pdf_name": "Shi 等 - SAM Audio Segment Anything in Audio.pdf",
+    "page_1based": 23,
+    "description": "Massive 21-column wide spanning Table 10 with 2-level hierarchical headers (6 audio domains x 3 metric sub-columns SAJ/CLAP/OVR), unicode checkmarks (✓) and crosses (✗), missing-value dashes, in-cell literature citations, and bold summary row.",
+    "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/complex_tables/table_02/source.pdf",
+    "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/complex_tables/table_02/source.png",
+    "outputs": {
+      "mineru-vlm": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/complex_tables/table_02/outputs/mineru-vlm.md",
+        "chars": 6049
+      },
+      "mineru-pipeline": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/complex_tables/table_02/outputs/mineru-pipeline.md",
+        "chars": 6286
+      },
+      "paddle-vl-1.5": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/complex_tables/table_02/outputs/paddle-vl-1.5.md",
+        "chars": 6360
+      },
+      "paddle-vl-1.6": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/complex_tables/table_02/outputs/paddle-vl-1.6.md",
+        "chars": 6366
+      },
+      "paddle-structure-v3": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/complex_tables/table_02/outputs/paddle-structure-v3.md",
+        "chars": 5772
+      }
+    }
+  },
+  {
+    "sample_id": "table_03",
+    "category": "complex_tables",
+    "zotero_attachment_key": "5U2636KD",
+    "source_pdf_name": "Pang 等 - 2024 - Anchor-based Large Language Models.pdf",
+    "page_1based": 7,
+    "description": "Stacked sub-tables (a) Zero-shot and (b) Five-shot across 9 benchmark columns, featuring colored cell background fills (green cache reduction %, blue speedup multipliers), dashed internal horizontal gridlines, and mathematical sub-metric rows.",
+    "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/complex_tables/table_03/source.pdf",
+    "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/complex_tables/table_03/source.png",
+    "outputs": {
+      "mineru-vlm": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/complex_tables/table_03/outputs/mineru-vlm.md",
+        "chars": 5482
+      },
+      "mineru-pipeline": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/complex_tables/table_03/outputs/mineru-pipeline.md",
+        "chars": 5427
+      },
+      "paddle-vl-1.5": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/complex_tables/table_03/outputs/paddle-vl-1.5.md",
+        "chars": 5257
+      },
+      "paddle-vl-1.6": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/complex_tables/table_03/outputs/paddle-vl-1.6.md",
+        "chars": 5357
+      },
+      "paddle-structure-v3": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/complex_tables/table_03/outputs/paddle-structure-v3.md",
+        "chars": 5644
+      }
+    }
+  },
+  {
+    "sample_id": "table_04",
+    "category": "complex_tables",
+    "zotero_attachment_key": "5FUIUHVS",
+    "source_pdf_name": "Yang 等 - 2022 - Speech Representation Disentanglement with Adversarial Mutual Information Learning for One-shot Voic.pdf",
+    "page_1based": 4,
+    "description": "Full-width 10-column spanning table across two-column layout, featuring LaTeX math expressions in headers (loss functions w/o L_recon, L_MI, L_CLS), vertical column separator rule, dense numerical entries with ± confidence intervals, and bold best scores.",
+    "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/complex_tables/table_04/source.pdf",
+    "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/complex_tables/table_04/source.png",
+    "outputs": {
+      "mineru-vlm": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/complex_tables/table_04/outputs/mineru-vlm.md",
+        "chars": 5827
+      },
+      "mineru-pipeline": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/complex_tables/table_04/outputs/mineru-pipeline.md",
+        "chars": 6287
+      },
+      "paddle-vl-1.5": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/complex_tables/table_04/outputs/paddle-vl-1.5.md",
+        "chars": 5436
+      },
+      "paddle-vl-1.6": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/complex_tables/table_04/outputs/paddle-vl-1.6.md",
+        "chars": 5506
+      },
+      "paddle-structure-v3": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/complex_tables/table_04/outputs/paddle-structure-v3.md",
+        "chars": 5629
+      }
+    }
+  },
+  {
+    "sample_id": "table_05",
+    "category": "complex_tables",
+    "zotero_attachment_key": "7JJSGP8A",
+    "source_pdf_name": "Sun 等 - 2025 - LLaSO A Foundational Framework for Reproducible Research in Large Language and Speech Model.pdf",
+    "page_1based": 3,
+    "description": "Full-width dataset comparison table with colored unicode checkmarks (✓) and crossmarks (✗), circled footnote numerals (①, ②, ③), approximate value tildes (~), and multi-attribute columns across diverse modal configurations.",
+    "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/complex_tables/table_05/source.pdf",
+    "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/complex_tables/table_05/source.png",
+    "outputs": {
+      "mineru-vlm": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/complex_tables/table_05/outputs/mineru-vlm.md",
+        "chars": 3853
+      },
+      "mineru-pipeline": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/complex_tables/table_05/outputs/mineru-pipeline.md",
+        "chars": 3849
+      },
+      "paddle-vl-1.5": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/complex_tables/table_05/outputs/paddle-vl-1.5.md",
+        "chars": 3876
+      },
+      "paddle-vl-1.6": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/complex_tables/table_05/outputs/paddle-vl-1.6.md",
+        "chars": 3834
+      },
+      "paddle-structure-v3": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/complex_tables/table_05/outputs/paddle-structure-v3.md",
+        "chars": 3904
+      }
+    }
+  },
+  {
+    "sample_id": "formula_01",
+    "category": "dense_formulas",
+    "zotero_attachment_key": "8CFPV7EW",
+    "source_pdf_name": "Feng 等 - 2026 - In-Place Test-Time Training.pdf",
+    "page_1based": 16,
+    "description": "Appendix formal theorem restatement and multi-step analytical proof with labeled bounds, vector-matrix transposes, summation over sets, and expectation algebra",
+    "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/dense_formulas/formula_01/source.pdf",
+    "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/dense_formulas/formula_01/source.png",
+    "outputs": {
+      "mineru-vlm": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/dense_formulas/formula_01/outputs/mineru-vlm.md",
+        "chars": 4905
+      },
+      "mineru-pipeline": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/dense_formulas/formula_01/outputs/mineru-pipeline.md",
+        "chars": 5504
+      },
+      "paddle-vl-1.5": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/dense_formulas/formula_01/outputs/paddle-vl-1.5.md",
+        "chars": 4050
+      },
+      "paddle-vl-1.6": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/dense_formulas/formula_01/outputs/paddle-vl-1.6.md",
+        "chars": 4088
+      },
+      "paddle-structure-v3": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/dense_formulas/formula_01/outputs/paddle-structure-v3.md",
+        "chars": 4733
+      }
+    }
+  },
+  {
+    "sample_id": "formula_02",
+    "category": "dense_formulas",
+    "zotero_attachment_key": "4KSUUFMX",
+    "source_pdf_name": "He 等 - 2023 - RMSSinger Realistic-Music-Score based Singing Voice Synthesis.pdf",
+    "page_1based": 3,
+    "description": "Dense two-column generative diffusion derivations with multi-line variational bounds, product series, KL divergence, and multinomial categorical posteriors with Hadamard products",
+    "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/dense_formulas/formula_02/source.pdf",
+    "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/dense_formulas/formula_02/source.png",
+    "outputs": {
+      "mineru-vlm": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/dense_formulas/formula_02/outputs/mineru-vlm.md",
+        "chars": 5388
+      },
+      "mineru-pipeline": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/dense_formulas/formula_02/outputs/mineru-pipeline.md",
+        "chars": 5886
+      },
+      "paddle-vl-1.5": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/dense_formulas/formula_02/outputs/paddle-vl-1.5.md",
+        "chars": 4584
+      },
+      "paddle-vl-1.6": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/dense_formulas/formula_02/outputs/paddle-vl-1.6.md",
+        "chars": 4577
+      },
+      "paddle-structure-v3": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/dense_formulas/formula_02/outputs/paddle-structure-v3.md",
+        "chars": 4635
+      }
+    }
+  },
+  {
+    "sample_id": "formula_03",
+    "category": "dense_formulas",
+    "zotero_attachment_key": "7IDEJIWA",
+    "source_pdf_name": "Landini 等 - 2024 - DiaPer End-to-End Neural Diarization with Perceiver-Based Attractors.pdf",
+    "page_1based": 3,
+    "description": "Dense multi-head attention matrix algebra, layer normalizations, transpose inner products, and multi-index superscripts/subscripts across 11 numbered equations",
+    "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/dense_formulas/formula_03/source.pdf",
+    "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/dense_formulas/formula_03/source.png",
+    "outputs": {
+      "mineru-vlm": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/dense_formulas/formula_03/outputs/mineru-vlm.md",
+        "chars": 7342
+      },
+      "mineru-pipeline": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/dense_formulas/formula_03/outputs/mineru-pipeline.md",
+        "chars": 7723
+      },
+      "paddle-vl-1.5": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/dense_formulas/formula_03/outputs/paddle-vl-1.5.md",
+        "chars": 6544
+      },
+      "paddle-vl-1.6": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/dense_formulas/formula_03/outputs/paddle-vl-1.6.md",
+        "chars": 6594
+      },
+      "paddle-structure-v3": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/dense_formulas/formula_03/outputs/paddle-structure-v3.md",
+        "chars": 6645
+      }
+    }
+  },
+  {
+    "sample_id": "formula_04",
+    "category": "dense_formulas",
+    "zotero_attachment_key": "3FFZC4N5",
+    "source_pdf_name": "Xing 等 - 2024 - SpikeLM Towards General Spike-Driven Language Modeling via Elastic Bi-Spiking Mechanisms.pdf",
+    "page_1based": 5,
+    "description": "Multi-branch piecewise case functions with large braces, Lemma with improper expectation integrals, defined operators, and function compositions",
+    "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/dense_formulas/formula_04/source.pdf",
+    "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/dense_formulas/formula_04/source.png",
+    "outputs": {
+      "mineru-vlm": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/dense_formulas/formula_04/outputs/mineru-vlm.md",
+        "chars": 6110
+      },
+      "mineru-pipeline": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/dense_formulas/formula_04/outputs/mineru-pipeline.md",
+        "chars": 6052
+      },
+      "paddle-vl-1.5": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/dense_formulas/formula_04/outputs/paddle-vl-1.5.md",
+        "chars": 5471
+      },
+      "paddle-vl-1.6": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/dense_formulas/formula_04/outputs/paddle-vl-1.6.md",
+        "chars": 5412
+      },
+      "paddle-structure-v3": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/dense_formulas/formula_04/outputs/paddle-structure-v3.md",
+        "chars": 5863
+      }
+    }
+  },
+  {
+    "sample_id": "formula_05",
+    "category": "dense_formulas",
+    "zotero_attachment_key": "295EYKWV",
+    "source_pdf_name": "Su 等 - 2026 - CapTalk Unified Voice Design for Single-Utterance and Dialogue Speech Generation.pdf",
+    "page_1based": 4,
+    "description": "Full-page two-column hierarchical variational Bayes with 12 numbered equations, Gaussian priors/posteriors, empirical KL expectations, and stop-gradient regression losses",
+    "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/dense_formulas/formula_05/source.pdf",
+    "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/dense_formulas/formula_05/source.png",
+    "outputs": {
+      "mineru-vlm": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/dense_formulas/formula_05/outputs/mineru-vlm.md",
+        "chars": 8271
+      },
+      "mineru-pipeline": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/dense_formulas/formula_05/outputs/mineru-pipeline.md",
+        "chars": 8759
+      },
+      "paddle-vl-1.5": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/dense_formulas/formula_05/outputs/paddle-vl-1.5.md",
+        "chars": 7040
+      },
+      "paddle-vl-1.6": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/dense_formulas/formula_05/outputs/paddle-vl-1.6.md",
+        "chars": 7162
+      },
+      "paddle-structure-v3": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/dense_formulas/formula_05/outputs/paddle-structure-v3.md",
+        "chars": 7422
+      }
+    }
+  },
+  {
+    "sample_id": "fig_01",
+    "category": "multicolumn_figures",
+    "zotero_attachment_key": "5FUIUHVS",
+    "source_pdf_name": "Yang 等 - 2022 - Speech Representation Disentanglement with Adversarial Mutual Information Learning for One-shot Voic.pdf",
+    "page_1based": 2,
+    "description": "Symmetric dual-column independent figures at column tops (Fig 1 on left, Fig 2 on right) with individual column-width captions, followed by two columns of dense text and 7 numbered equations.",
+    "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/multicolumn_figures/fig_01/source.pdf",
+    "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/multicolumn_figures/fig_01/source.png",
+    "outputs": {
+      "mineru-vlm": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/multicolumn_figures/fig_01/outputs/mineru-vlm.md",
+        "chars": 6454
+      },
+      "mineru-pipeline": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/multicolumn_figures/fig_01/outputs/mineru-pipeline.md",
+        "chars": 6671
+      },
+      "paddle-vl-1.5": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/multicolumn_figures/fig_01/outputs/paddle-vl-1.5.md",
+        "chars": 5757
+      },
+      "paddle-vl-1.6": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/multicolumn_figures/fig_01/outputs/paddle-vl-1.6.md",
+        "chars": 5692
+      },
+      "paddle-structure-v3": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/multicolumn_figures/fig_01/outputs/paddle-structure-v3.md",
+        "chars": 5951
+      }
+    }
+  },
+  {
+    "sample_id": "fig_02",
+    "category": "multicolumn_figures",
+    "zotero_attachment_key": "5RA5D7FA",
+    "source_pdf_name": "(PDF) Latent Space Regularization for Explicit Control of Musical Attributes.pdf",
+    "page_1based": 3,
+    "description": "Side-by-side 8-panel subfigure grids (Fig 1 and Fig 2, 16 subplots total) at column tops, plus an embedded musical score figure (Fig 3) in the right column, wrapped by two-column text and bottom footnotes.",
+    "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/multicolumn_figures/fig_02/source.pdf",
+    "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/multicolumn_figures/fig_02/source.png",
+    "outputs": {
+      "mineru-vlm": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/multicolumn_figures/fig_02/outputs/mineru-vlm.md",
+        "chars": 5637
+      },
+      "mineru-pipeline": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/multicolumn_figures/fig_02/outputs/mineru-pipeline.md",
+        "chars": 5722
+      },
+      "paddle-vl-1.5": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/multicolumn_figures/fig_02/outputs/paddle-vl-1.5.md",
+        "chars": 5114
+      },
+      "paddle-vl-1.6": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/multicolumn_figures/fig_02/outputs/paddle-vl-1.6.md",
+        "chars": 5127
+      },
+      "paddle-structure-v3": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/multicolumn_figures/fig_02/outputs/paddle-structure-v3.md",
+        "chars": 3921
+      }
+    }
+  },
+  {
+    "sample_id": "fig_03",
+    "category": "multicolumn_figures",
+    "zotero_attachment_key": "75VA93HX",
+    "source_pdf_name": "Ren 等 - 2022 - Revisiting Over-Smoothness in Text to Speech.pdf",
+    "page_1based": 5,
+    "description": "Two stacked cross-column multi-panel figures (Fig 4 with 4 subgraphs + Fig 5 with 5 spectrograms) spanning full width, followed by a two-column layout embedding a single-column formatted data table (Table 2).",
+    "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/multicolumn_figures/fig_03/source.pdf",
+    "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/multicolumn_figures/fig_03/source.png",
+    "outputs": {
+      "mineru-vlm": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/multicolumn_figures/fig_03/outputs/mineru-vlm.md",
+        "chars": 4146
+      },
+      "mineru-pipeline": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/multicolumn_figures/fig_03/outputs/mineru-pipeline.md",
+        "chars": 4268
+      },
+      "paddle-vl-1.5": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/multicolumn_figures/fig_03/outputs/paddle-vl-1.5.md",
+        "chars": 3931
+      },
+      "paddle-vl-1.6": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/multicolumn_figures/fig_03/outputs/paddle-vl-1.6.md",
+        "chars": 3936
+      },
+      "paddle-structure-v3": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/multicolumn_figures/fig_03/outputs/paddle-structure-v3.md",
+        "chars": 3323
+      }
+    }
+  },
+  {
+    "sample_id": "fig_04",
+    "category": "multicolumn_figures",
+    "zotero_attachment_key": "389G3CIB",
+    "source_pdf_name": "Cao 等 - 2023 - Spiking Denoising Diffusion Probabilistic Models.pdf",
+    "page_1based": 3,
+    "description": "Cross-column multi-module neural architecture diagram (Spiking DDPM & Spiking U-Net) with dense internal labels, formulas, and visual icons, followed by two-column text and differential equations.",
+    "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/multicolumn_figures/fig_04/source.pdf",
+    "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/multicolumn_figures/fig_04/source.png",
+    "outputs": {
+      "mineru-vlm": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/multicolumn_figures/fig_04/outputs/mineru-vlm.md",
+        "chars": 3037
+      },
+      "mineru-pipeline": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/multicolumn_figures/fig_04/outputs/mineru-pipeline.md",
+        "chars": 3070
+      },
+      "paddle-vl-1.5": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/multicolumn_figures/fig_04/outputs/paddle-vl-1.5.md",
+        "chars": 2974
+      },
+      "paddle-vl-1.6": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/multicolumn_figures/fig_04/outputs/paddle-vl-1.6.md",
+        "chars": 2967
+      },
+      "paddle-structure-v3": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/multicolumn_figures/fig_04/outputs/paddle-structure-v3.md",
+        "chars": 2950
+      }
+    }
+  },
+  {
+    "sample_id": "fig_05",
+    "category": "multicolumn_figures",
+    "zotero_attachment_key": "7YPR5QKN",
+    "source_pdf_name": "Kim 等 - 2024 - Audio Super-Resolution With Robust Speech Representation Learning of Masked Autoencoder.pdf",
+    "page_1based": 6,
+    "description": "Asymmetric multi-figure column placement: left column embeds Fig 3 and a 4-panel subfigure grid (Fig 4 (a)-(d)), while right column embeds Fig 5, each with separate column captions interleaved with dense two-column evaluation text.",
+    "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/multicolumn_figures/fig_05/source.pdf",
+    "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/multicolumn_figures/fig_05/source.png",
+    "outputs": {
+      "mineru-vlm": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/multicolumn_figures/fig_05/outputs/mineru-vlm.md",
+        "chars": 4914
+      },
+      "mineru-pipeline": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/multicolumn_figures/fig_05/outputs/mineru-pipeline.md",
+        "chars": 4944
+      },
+      "paddle-vl-1.5": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/multicolumn_figures/fig_05/outputs/paddle-vl-1.5.md",
+        "chars": 4798
+      },
+      "paddle-vl-1.6": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/multicolumn_figures/fig_05/outputs/paddle-vl-1.6.md",
+        "chars": 4794
+      },
+      "paddle-structure-v3": {
+        "path": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/multicolumn_figures/fig_05/outputs/paddle-structure-v3.md",
+        "chars": 4421
+      }
+    }
+  }
+]

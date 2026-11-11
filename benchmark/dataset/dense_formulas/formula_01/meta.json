@@ -1,0 +1,13 @@
+{
+  "sample_id": "formula_01",
+  "category": "dense_formulas",
+  "zotero_attachment_key": "8CFPV7EW",
+  "source_pdf_name": "Feng 等 - 2026 - In-Place Test-Time Training.pdf",
+  "page_1based": 16,
+  "total_pages_in_source": 20,
+  "description": "Appendix formal theorem restatement and multi-step analytical proof with labeled bounds, vector-matrix transposes, summation over sets, and expectation algebra",
+  "tags": [],
+  "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/dense_formulas/formula_01/source.pdf",
+  "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/dense_formulas/formula_01/source.png",
+  "pymupdf_text_length": 2421
+}

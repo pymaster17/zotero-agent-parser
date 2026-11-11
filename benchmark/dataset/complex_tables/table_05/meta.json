@@ -1,0 +1,13 @@
+{
+  "sample_id": "table_05",
+  "category": "complex_tables",
+  "zotero_attachment_key": "7JJSGP8A",
+  "source_pdf_name": "Sun 等 - 2025 - LLaSO A Foundational Framework for Reproducible Research in Large Language and Speech Model.pdf",
+  "page_1based": 3,
+  "total_pages_in_source": 33,
+  "description": "Full-width dataset comparison table with colored unicode checkmarks (✓) and crossmarks (✗), circled footnote numerals (①, ②, ③), approximate value tildes (~), and multi-attribute columns across diverse modal configurations.",
+  "tags": [],
+  "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/complex_tables/table_05/source.pdf",
+  "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/complex_tables/table_05/source.png",
+  "pymupdf_text_length": 3349
+}

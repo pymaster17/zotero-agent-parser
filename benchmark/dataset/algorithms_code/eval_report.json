@@ -1,0 +1,100 @@
+{
+  "category": "algorithms_code",
+  "total_samples": 5,
+  "models": [
+    "mineru-vlm",
+    "mineru-pipeline",
+    "paddle-vl-1.5",
+    "paddle-vl-1.6",
+    "paddle-structure-v3"
+  ],
+  "rankings": [
+    {
+      "rank": 1,
+      "model": "mineru-vlm",
+      "average_score": 7.2,
+      "summary": "Best overall parser for algorithms, pseudocode, and code. Superb mathematical formula parsing inside algorithms, flawless code fence extraction (```python, ```txt), and outstanding two-column float reading order restoration. Struggles with bordered prompt figures (cropped algo_05 and half of algo_01 as images) and had an isolated token hallucination."
+    },
+    {
+      "rank": 2,
+      "model": "mineru-pipeline",
+      "average_score": 5.8,
+      "summary": "Strong layout and reading order recovery, properly restoring two-column split sentences around algorithm floats. In this is_ocr: true run, Python asterisk characters are preserved (fixing the old sub/sup asterisk bug). However, docstrings are read as '111', the code fence is misidentified as diff, raw line numbers remain embedded in code lines, and bordered prompt floats in algo_01 (Fig 10) and algo_05 are still cropped as images."
+    },
+    {
+      "rank": 3,
+      "model": "paddle-vl-1.5",
+      "average_score": 5.0,
+      "summary": "Good at text-based extraction of algorithm pseudocode and python code lines without dropping line numbers into the code. However, it never wraps code/algorithms in code fences, fails to isolate two-column algorithm floats (breaks interrupted sentences), and completely gave up on prompt/agent trace boxes (cropped algo_04 and algo_05 as images)."
+    },
+    {
+      "rank": 4,
+      "model": "paddle-vl-1.6",
+      "average_score": 4.8,
+      "summary": "Similar performance to 1.5 on python code and formulas, but degraded on special tokens in algo_01 where it introduced severe OCR errors (<lim_start|>, unprintable unicode characters, hallucinated trailing sentences), and also fell back to image cropping on algo_04 and algo_05."
+    },
+    {
+      "rank": 5,
+      "model": "paddle-structure-v3",
+      "average_score": 3.4,
+      "summary": "Worst performer overall. Severely degraded when encountering code or complex algorithms: corrupted Python tensor manipulation into unreadable garbage in algo_02, hallucinated Figure 4 as a broken HTML table with 20+ empty rows in algo_04, and dropped lines/math formatting in algo_03. Its only bright spot was extracting both prompt figures in algo_01 without image fallback."
+    }
+  ],
+  "sample_scores": {
+    "algo_01": {
+      "name": "Fish Audio Drama 3 (p.27) - Special Token Prompts & Templates",
+      "scores": {
+        "mineru-vlm": 4.5,
+        "mineru-pipeline": 5.5,
+        "paddle-vl-1.5": 5.0,
+        "paddle-vl-1.6": 3.5,
+        "paddle-structure-v3": 7.0
+      },
+      "key_findings": "Figure 10 was dropped as an image screenshot by both MinerU models. MinerU-VLM hallucinated '<|im_start|> Dominant' and dropped closing '<|im_end|>'. MinerU-Pipeline extracted Figure 9 cleanly in handlebars fence with a minor typo '1ine_3'. Paddle models extracted both figures as text, but Paddle-VL-1.6 corrupted tokens into '<lim_start|>' and unprintable glyphs. Paddle-Structure-V3 had the highest token fidelity for prompt blocks."
+    },
+    "algo_02": {
+      "name": "RFWAVE (p.31) - Dual Algorithm 2 Float + Numbered Python Code Listing",
+      "scores": {
+        "mineru-vlm": 9.5,
+        "mineru-pipeline": 5.5,
+        "paddle-vl-1.5": 8.0,
+        "paddle-vl-1.6": 8.0,
+        "paddle-structure-v3": 2.0
+      },
+      "key_findings": "MinerU-VLM achieved near perfection: wrapped Algorithm 2 in an algorithm container with clean LaTeX math and converted the shaded code block into valid ```python with stripped line numbers. MinerU-Pipeline fixed the previous asterisk subscript bug (* now preserved), but docstring quotes read as 111, code block fenced as diff, and raw line numbers kept in code. Paddle-VL extracted code cleanly but missed code fences. Paddle-Structure-V3 suffered severe OCR garbage on lines 9-11."
+    },
+    "algo_03": {
+      "name": "CoMelSinger (p.7) - Two-Column 25-Line Algorithm Float with Section Headers",
+      "scores": {
+        "mineru-vlm": 9.5,
+        "mineru-pipeline": 7.0,
+        "paddle-vl-1.5": 6.0,
+        "paddle-vl-1.6": 6.5,
+        "paddle-structure-v3": 3.0
+      },
+      "key_findings": "The source document splits a sentence across columns across Algorithm 1. MinerU-VLM seamlessly restored the interrupted sentence reading order and cleanly rendered Algorithm 1 with all 4 stage headers and vector math. MinerU-Pipeline also reconnected the sentence across columns and removed the awkward latex code fence around Algorithm 1. Paddle models inserted Algorithm 1 inside the split sentence. Paddle-Structure-V3 lost lines 4-5 and math formatting."
+    },
+    "algo_04": {
+      "name": "Melo (p.5) - Two-Column LLM Agent Reflection & Retry Trace",
+      "scores": {
+        "mineru-vlm": 9.5,
+        "mineru-pipeline": 8.0,
+        "paddle-vl-1.5": 3.0,
+        "paddle-vl-1.6": 3.0,
+        "paddle-structure-v3": 2.0
+      },
+      "key_findings": "MinerU-VLM perfectly wrapped the trace in ```txt with preserved indentation, alongside a clean Table 1 and flawless two-column reading order. MinerU-Pipeline cleanly extracted the agent trace with line breaks and indentation, and fixed body text typos. Both Paddle-VL models completely failed on the agent trace box, dropping it as an image screenshot. Paddle-Structure-V3 hallucinated Figure 4 as a massive broken HTML table with 20+ empty rows."
+    },
+    "algo_05": {
+      "name": "Qwen-Image (p.13) - Formatted Prompt Box with Nested Markdown & JSON Block",
+      "scores": {
+        "mineru-vlm": 3.0,
+        "mineru-pipeline": 3.0,
+        "paddle-vl-1.5": 3.0,
+        "paddle-vl-1.6": 3.0,
+        "paddle-structure-v3": 3.0
+      },
+      "key_findings": "Universal failure across all 5 models. Because the prompt was placed inside a bordered Figure 12 float with a dark pill title, every single model's layout detector classified the entire prompt block as a graphic image, outputting a cropped screenshot instead of extracting text."
+    }
+  }
+}

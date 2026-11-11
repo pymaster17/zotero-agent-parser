@@ -1,0 +1,13 @@
+{
+  "sample_id": "fig_05",
+  "category": "multicolumn_figures",
+  "zotero_attachment_key": "7YPR5QKN",
+  "source_pdf_name": "Kim 等 - 2024 - Audio Super-Resolution With Robust Speech Representation Learning of Masked Autoencoder.pdf",
+  "page_1based": 6,
+  "total_pages_in_source": 11,
+  "description": "Asymmetric multi-figure column placement: left column embeds Fig 3 and a 4-panel subfigure grid (Fig 4 (a)-(d)), while right column embeds Fig 5, each with separate column captions interleaved with dense two-column evaluation text.",
+  "tags": [],
+  "source_pdf": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/multicolumn_figures/fig_05/source.pdf",
+  "source_png": "/Users/pymaster/projects/zotero-agent-parser/benchmark/dataset/multicolumn_figures/fig_05/source.png",
+  "pymupdf_text_length": 4389
+}

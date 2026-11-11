@@ -1,0 +1,197 @@
+{
+  "category": "prompt_qualitative_tables",
+  "model_averages": {
+    "mineru-vlm": 3.45,
+    "mineru-pipeline": 3.45,
+    "paddle-vl-1.5": 5.45,
+    "paddle-vl-1.6": 5.34,
+    "paddle-structure-v3": 6.89
+  },
+  "per_sample_scores": {
+    "ptable_01": {
+      "mineru-vlm": {
+        "text_extraction_completeness": 1.5,
+        "table_structure_fidelity": 2.0,
+        "context_caption_order": 8.0,
+        "overall": 2.98,
+        "notes": "mineru-vlm(is_ocr: true)依然误将Table 2整表圆角框识别为图片(![](mineru-vlm_images/f295538...jpg))，Prompt内部文字0提取；右栏Table 3结构正常提取为HTML表格，正文公式处恢复字母B。"
+      },
+      "mineru-pipeline": {
+        "text_extraction_completeness": 1.5,
+        "table_structure_fidelity": 2.0,
+        "context_caption_order": 8.0,
+        "overall": 2.98,
+        "notes": "mineru-pipeline(is_ocr: true)依然误将Table 2整表圆角框识别为图片截取丢弃，内部Prompt文字0提取；右栏Table 3结构正常提取为HTML表格。"
+      },
+      "paddle-vl-1.5": {
+        "text_extraction_completeness": 1.5,
+        "table_structure_fidelity": 2.0,
+        "context_caption_order": 8.0,
+        "overall": 2.98,
+        "notes": "误将Table 2识别为图片框(img_in_image_box...)，丢弃Prompt全部文字；Table 3提取为HTML表格。"
+      },
+      "paddle-vl-1.6": {
+        "text_extraction_completeness": 1.5,
+        "table_structure_fidelity": 2.0,
+        "context_caption_order": 8.0,
+        "overall": 2.98,
+        "notes": "与1.5版本一致，Table 2识别为图片框并丢失Prompt文字；Table 3正常提取。"
+      },
+      "paddle-structure-v3": {
+        "text_extraction_completeness": 9.5,
+        "table_structure_fidelity": 7.0,
+        "context_caption_order": 8.5,
+        "overall": 8.43,
+        "notes": "全场唯一成功提取Table 2完整Prompt文本的模型！以格式化文本块输出全部标签集合与模版。但Table 3表格结构坍塌为单行多文本合并单元格。"
+      }
+    },
+    "ptable_02": {
+      "mineru-vlm": {
+        "text_extraction_completeness": 1.0,
+        "table_structure_fidelity": 1.0,
+        "context_caption_order": 8.5,
+        "overall": 2.5,
+        "notes": "mineru-vlm(is_ocr: true)在开启OCR后对版面分类无改变，带底色三段式System Prompt大表(Table 2)仍被误分类为图像截取丢弃，内部数百词System Prompt全部丢失。"
+      },
+      "mineru-pipeline": {
+        "text_extraction_completeness": 1.0,
+        "table_structure_fidelity": 1.0,
+        "context_caption_order": 8.5,
+        "overall": 2.5,
+        "notes": "mineru-pipeline(is_ocr: true)同样将带底色三段式System Prompt大表(Table 2)整表裁切为图片，内部数百词System Prompt全部丢失；表题存在forimage少空格瑕疵。"
+      },
+      "paddle-vl-1.5": {
+        "text_extraction_completeness": 9.5,
+        "table_structure_fidelity": 9.5,
+        "context_caption_order": 9.0,
+        "overall": 9.4,
+        "notes": "表现完美！将三个底色带及其正文精确结构化为6行HTML表格(3个Header行+3个正文内容行)，完整提取全部文字且阅读顺序完全正确。"
+      },
+      "paddle-vl-1.6": {
+        "text_extraction_completeness": 9.5,
+        "table_structure_fidelity": 8.0,
+        "context_caption_order": 9.0,
+        "overall": 8.88,
+        "notes": "完整提取全部Prompt文字，但在结构化时出现过度切分，将每一个视觉换行拆分为单独的表格行(共17行)，结构保真度略逊于1.5。"
+      },
+      "paddle-structure-v3": {
+        "text_extraction_completeness": 9.0,
+        "table_structure_fidelity": 6.0,
+        "context_caption_order": 8.5,
+        "overall": 7.85,
+        "notes": "提取了全部文本，但HTML表格生成质量较差，标题与正文混在首个td，且产生了多个空行tr单元格。"
+      }
+    },
+    "ptable_03": {
+      "mineru-vlm": {
+        "text_extraction_completeness": 2.0,
+        "table_structure_fidelity": 3.0,
+        "context_caption_order": 8.5,
+        "overall": 3.65,
+        "notes": "mineru-vlm(is_ocr: true)依然未能改变版面分析，Table 1(GPT-4 Instruction Prompt带JSON定义框)依然整表裁切为图片输出，Prompt与JSON格式定义全部丢失；右侧Table 2提取正常。"
+      },
+      "mineru-pipeline": {
+        "text_extraction_completeness": 2.0,
+        "table_structure_fidelity": 3.0,
+        "context_caption_order": 8.5,
+        "overall": 3.65,
+        "notes": "mineru-pipeline(is_ocr: true)依然将Table 1整表识别为图片输出，Prompt与JSON格式定义全部丢失；右侧Table 2三线表提取正常。"
+      },
+      "paddle-vl-1.5": {
+        "text_extraction_completeness": 2.0,
+        "table_structure_fidelity": 3.0,
+        "context_caption_order": 7.5,
+        "overall": 3.45,
+        "notes": "Table 1误判为图片框，丢失全部Prompt文本；右栏Table 2提取正常，但跨栏段落拼接时被Table 2截断。"
+      },
+      "paddle-vl-1.6": {
+        "text_extraction_completeness": 2.0,
+        "table_structure_fidelity": 3.0,
+        "context_caption_order": 7.5,
+        "overall": 3.45,
+        "notes": "与1.5版本一致，Table 1被误切为图片丢弃，未能提取Prompt中的Task/Input/Output/JSON规范。"
+      },
+      "paddle-structure-v3": {
+        "text_extraction_completeness": 9.5,
+        "table_structure_fidelity": 6.5,
+        "context_caption_order": 7.5,
+        "overall": 8.05,
+        "notes": "全场唯一成功提取Table 1全部Prompt和JSON Schema定义的模型！以结构化文本段落忠实还原；Table 2为HTML格式但单元格存在合并坍塌。"
+      }
+    },
+    "ptable_04": {
+      "mineru-vlm": {
+        "text_extraction_completeness": 6.5,
+        "table_structure_fidelity": 4.0,
+        "context_caption_order": 6.5,
+        "overall": 5.62,
+        "notes": "mineru-vlm(is_ocr: true)仍未能将Table 2识别为表格，退化为文本标题，依然漏掉了第2项\"2) Modeling of Instrumental\"，表格同样插入在段落句子中间。"
+      },
+      "mineru-pipeline": {
+        "text_extraction_completeness": 6.5,
+        "table_structure_fidelity": 4.0,
+        "context_caption_order": 6.5,
+        "overall": 5.62,
+        "notes": "mineru-pipeline(is_ocr: true)仍未能将Table 2识别为表格，退化为文本标题，依然漏掉了第2项\"2) Modeling of Instrumental\"，正文还引入了indicātors与<S0A>等OCR误识别。"
+      },
+      "paddle-vl-1.5": {
+        "text_extraction_completeness": 9.5,
+        "table_structure_fidelity": 9.5,
+        "context_caption_order": 6.5,
+        "overall": 8.9,
+        "notes": "完整提取全部4项能力清单(包含1至4完整项)，精确输出为5行HTML表格，无任何文字丢失；由于原排版限制表格位于段落断句处。"
+      },
+      "paddle-vl-1.6": {
+        "text_extraction_completeness": 9.5,
+        "table_structure_fidelity": 9.5,
+        "context_caption_order": 6.5,
+        "overall": 8.9,
+        "notes": "与1.5版本一样优秀，完整提取全部4项要点，生成完美的HTML表格，无漏行漏词。"
+      },
+      "paddle-structure-v3": {
+        "text_extraction_completeness": 9.0,
+        "table_structure_fidelity": 6.5,
+        "context_caption_order": 6.5,
+        "overall": 7.62,
+        "notes": "完整提取全部4项文本，但表格结构重建出现单元格粘连，将前3项合并进单一单元格，并留有空tr。"
+      }
+    },
+    "ptable_05": {
+      "mineru-vlm": {
+        "text_extraction_completeness": 1.0,
+        "table_structure_fidelity": 1.0,
+        "context_caption_order": 8.5,
+        "overall": 2.5,
+        "notes": "mineru-vlm(is_ocr: true)依然受制于版面分析对彩色条的错误分类，Table 7热力图数值表仍被判定为图片裁切，胜率数据全部丢失(0提取)。"
+      },
+      "mineru-pipeline": {
+        "text_extraction_completeness": 1.0,
+        "table_structure_fidelity": 1.0,
+        "context_caption_order": 8.5,
+        "overall": 2.5,
+        "notes": "mineru-pipeline(is_ocr: true)受制于版面分析对彩色条的错误分类，Table 7热力图数值表仍被判定为图片裁切，胜率数据全部丢失(0提取)。"
+      },
+      "paddle-vl-1.5": {
+        "text_extraction_completeness": 1.0,
+        "table_structure_fidelity": 1.0,
+        "context_caption_order": 8.5,
+        "overall": 2.5,
+        "notes": "版面分析模块将Table 7判定为chart_box，直接截图丢弃，无法提取表格文本与指标对比数据。"
+      },
+      "paddle-vl-1.6": {
+        "text_extraction_completeness": 1.0,
+        "table_structure_fidelity": 1.0,
+        "context_caption_order": 8.5,
+        "overall": 2.5,
+        "notes": "与1.5一致，判定为chart_box并输出图片，表格数据0提取。"
+      },
+      "paddle-structure-v3": {
+        "text_extraction_completeness": 1.0,
+        "table_structure_fidelity": 1.0,
+        "context_caption_order": 8.5,
+        "overall": 2.5,
+        "notes": "同样判定为chart_box截取为图片，未进入表格OCR与结构化管线，导致全表文本丢失。"
+      }
+    }
+  }
+}

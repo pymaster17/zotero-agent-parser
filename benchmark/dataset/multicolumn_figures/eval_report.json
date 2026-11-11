@@ -1,0 +1,129 @@
+{
+  "category": "multicolumn_figures",
+  "evaluated_models": [
+    "mineru-vlm",
+    "mineru-pipeline",
+    "paddle-vl-1.5",
+    "paddle-vl-1.6",
+    "paddle-structure-v3"
+  ],
+  "ocr_mode_notes": "Both MinerU models (mineru-vlm and mineru-pipeline) are evaluated with official is_ocr: true configuration.",
+  "samples": [
+    "fig_01",
+    "fig_02",
+    "fig_03",
+    "fig_04",
+    "fig_05"
+  ],
+  "sample_details": {
+    "fig_01": {
+      "key": "5FUIUHVS",
+      "page": 2,
+      "source_pdf": "Yang 等 - 2022 - Speech Representation Disentanglement with Adversarial Mutual Information Learning for One-shot Voic.pdf",
+      "layout_archetype": "Symmetric dual-column independent figures at column tops + 7 numbered math equations"
+    },
+    "fig_02": {
+      "key": "5RA5D7FA",
+      "page": 3,
+      "source_pdf": "(PDF) Latent Space Regularization for Explicit Control of Musical Attributes.pdf",
+      "layout_archetype": "Side-by-side 8-panel subfigure grids (16 subplots total) + sheet music figure + footnotes"
+    },
+    "fig_03": {
+      "key": "75VA93HX",
+      "page": 5,
+      "source_pdf": "Ren 等 - 2022 - Revisiting Over-Smoothness in Text to Speech.pdf",
+      "layout_archetype": "Stacked span-2 multi-panel figures (9 subplots) + column-constrained formatted data table (Table 2)"
+    },
+    "fig_04": {
+      "key": "389G3CIB",
+      "page": 3,
+      "source_pdf": "Cao 等 - 2023 - Spiking Denoising Diffusion Probabilistic Models.pdf",
+      "layout_archetype": "Full-width comprehensive neural architecture diagram with nested modules + 2-column text and differential equations"
+    },
+    "fig_05": {
+      "key": "7YPR5QKN",
+      "page": 6,
+      "source_pdf": "Kim 等 - 2024 - Audio Super-Resolution With Robust Speech Representation Learning of Masked Autoencoder.pdf",
+      "layout_archetype": "Asymmetric multi-figure column distribution (2 figures on left including 4-panel grid, 1 figure on right) + dense body text"
+    }
+  },
+  "scores": {
+    "mineru-vlm": {
+      "fig_01": 9.5,
+      "fig_02": 9.5,
+      "fig_03": 9.5,
+      "fig_04": 9.5,
+      "fig_05": 8.0,
+      "average": 9.20
+    },
+    "mineru-pipeline": {
+      "fig_01": 8.5,
+      "fig_02": 9.5,
+      "fig_03": 8.0,
+      "fig_04": 9.5,
+      "fig_05": 8.0,
+      "average": 8.70
+    },
+    "paddle-vl-1.5": {
+      "fig_01": 8.5,
+      "fig_02": 4.5,
+      "fig_03": 9.5,
+      "fig_04": 9.0,
+      "fig_05": 9.5,
+      "average": 8.20
+    },
+    "paddle-vl-1.6": {
+      "fig_01": 8.5,
+      "fig_02": 4.5,
+      "fig_03": 9.5,
+      "fig_04": 9.0,
+      "fig_05": 9.5,
+      "average": 8.20
+    },
+    "paddle-structure-v3": {
+      "fig_01": 6.0,
+      "fig_02": 2.0,
+      "fig_03": 4.0,
+      "fig_04": 8.0,
+      "fig_05": 4.0,
+      "average": 4.80
+    }
+  },
+  "rankings": [
+    {
+      "rank": 1,
+      "model": "mineru-vlm",
+      "score": 9.20,
+      "strengths": "Flawless fine-grained subfigure decomposition and caption association (17 subfigures in fig_02, 9 in fig_03); state-of-the-art LaTeX equation tagging (\\tag{N}) and polished math formatting; excellent column-constrained HTML table parsing.",
+      "weaknesses": "Slight reading order sequencing inversion on asymmetric layouts (fig_05)."
+    },
+    {
+      "rank": 2,
+      "model": "mineru-pipeline",
+      "score": 8.70,
+      "strengths": "Outstanding subfigure isolation (17 subfigures in fig_02, 9 in fig_03); clean figure crops across complex layouts; full LaTeX equation tags.",
+      "weaknesses": "Table row merging bug on faint horizontal borders (fig_03 Table 2); breaks cross-column sentences by inserting figures between split sentence fragments."
+    },
+    {
+      "rank": 3,
+      "model": "paddle-vl-1.5",
+      "score": 8.20,
+      "strengths": "Top-tier performance on asymmetric single-column layouts (fig_05) and column-constrained tables (fig_03); seamless cross-column sentence joining.",
+      "weaknesses": "Catastrophic cross-column subfigure interleaving when two multi-panel figures sit side-by-side (fig_02); drops LaTeX equation tag numbers."
+    },
+    {
+      "rank": 3,
+      "model": "paddle-vl-1.6",
+      "score": 8.20,
+      "strengths": "Identical strengths to 1.5: brilliant reading flow on fig_05 and table formatting on fig_03.",
+      "weaknesses": "Identical failure mode on side-by-side subfigure grids (fig_02) where reading order scrambles between columns."
+    },
+    {
+      "rank": 5,
+      "model": "paddle-structure-v3",
+      "score": 4.80,
+      "strengths": "Handles basic full-width span figures without text leakage (fig_04).",
+      "weaknesses": "Completely dropped 16 subfigures in fig_02; completely collapsed Table 2 in fig_03; produced severe OCR hallucination noise in fig_05."
+    }
+  ]
+}
