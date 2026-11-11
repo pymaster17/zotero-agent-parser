@@ -667,7 +667,7 @@ AgentParserProviders.register({
 		url: 'https://mineru.net/api/v4',
 		token: '',
 		modelVersion: 'vlm',
-		isOCR: false,
+		isOCR: true,
 		enableFormula: true,
 		enableTable: true,
 		language: 'ch',
