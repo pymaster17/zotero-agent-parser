@@ -3,9 +3,9 @@
 		"agent-parser@pymaster17": {
 			"updates": [
 				{
-					"version": "0.2.1",
-					"update_link": "https://github.com/pymaster17/zotero-agent-parser/releases/download/v0.2.1/agent-parser-0.2.1.xpi",
-					"update_hash": "sha256:ff35d30890c7b4c3ebf490d61c956c782480b833bc245b9380d785755dc4fbe0",
+					"version": "0.3.0",
+					"update_link": "https://github.com/pymaster17/zotero-agent-parser/releases/download/v0.3.0/agent-parser-0.3.0.xpi",
+					"update_hash": "sha256:7077a42680ecd02a98bacd90b178853b6cdffadd32fa8fc2d00fe504d5ebe9ad",
 					"applications": {
 						"zotero": {
 							"strict_min_version": "7.0"
