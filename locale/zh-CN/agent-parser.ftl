@@ -35,8 +35,7 @@ agentparser-pref-timeout = 解析超时（分钟，从服务端开始处理时�
 agentparser-pref-wait-file = 等待 PDF 下载完成（分钟）：
 
 agentparser-pref-output = 解析产物
-agentparser-pref-output-desc = 产物保存在 PDF 所在的附件目录（storage/<附件键>/<文件夹名>/）中，只有 full.md 和 images/ 两项。full.md 开头的 YAML 记录了标题、作者、DOI、Zotero 链接和源 PDF 的哈希。WebDAV 同步会把整个附件目录一起上传；Zotero 自带存储只上传 PDF 本身。
-agentparser-pref-dir-name = 产物文件夹名：
+agentparser-pref-output-desc = 产物直接保存在 PDF 所在的附件目录（storage/<附件键>/）中：与 PDF 同名的 <文件名>.md（顶部含给 Agent 的英文 HTML 注释提示）、images/ 和 meta.json（记录源 PDF 哈希和解析信息）。WebDAV 同步会把整个附件目录一起上传；Zotero 自带存储只上传 PDF 本身。
 agentparser-pref-success-tag = 解析成功后添加标签：
 agentparser-pref-mark-sync =
     .label = 解析完成后标记附件待上传，使 WebDAV 把产物同步到其他电脑

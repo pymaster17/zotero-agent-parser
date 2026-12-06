@@ -1,26 +1,48 @@
 /* global Zotero, Components */
 
 var AgentParserOutput = {
-	MARKDOWN_FILE: 'full.md',
+	LEGACY_MARKDOWN_FILE: 'full.md',
+	METADATA_FILE: 'meta.json',
 	IMAGES_DIR: 'images',
 	// Characters of repeated text that count as degenerate output
 	MIN_REPETITION: 400,
 
 
+	getMarkdownFileName(filePath) {
+		let stem = PathUtils.filename(filePath).replace(/\.pdf$/i, '');
+		return stem ? `${stem}.md` : this.LEGACY_MARKDOWN_FILE;
+	},
+
+
+	_isSafeMarkdownName(name) {
+		return typeof name == 'string' && /\.md$/i.test(name) && !/[/\\]/.test(name) && name != '.' && name != '..';
+	},
+
+
 	/**
 	 * Directory for parse results
 	 *
-	 * For stored files, this is a subdirectory of the attachment's storage directory, so that
-	 * WebDAV file sync (which uploads the whole directory as a ZIP) includes it. For linked
-	 * files, it's a sibling directory named after the PDF.
+	 * For stored files, results live directly in the attachment's storage directory alongside the
+	 * PDF, so that WebDAV file sync (which uploads the whole directory as a ZIP) includes them.
+	 * For linked files, they go in a sibling directory named after the PDF to avoid collisions
+	 * when multiple linked PDFs share a folder.
 	 */
-	getOutputDir(item, filePath, dirName) {
-		dirName = Zotero.File.getValidFileName(dirName || 'parsed');
+	getOutputDir(item, filePath, legacyDirName) {
 		if (this.isStoredFile(item)) {
-			return PathUtils.join(Zotero.Attachments.getStorageDirectory(item).path, dirName);
+			return Zotero.Attachments.getStorageDirectory(item).path;
 		}
+		let dirName = Zotero.File.getValidFileName(legacyDirName || 'parsed');
 		let stem = PathUtils.filename(filePath).replace(/\.pdf$/i, '');
 		return PathUtils.join(PathUtils.parent(filePath), `${stem}.${dirName}`);
+	},
+
+
+	getLegacyOutputDir(item, filePath, legacyDirName) {
+		if (!this.isStoredFile(item)) {
+			return null;
+		}
+		let dirName = Zotero.File.getValidFileName(legacyDirName || 'parsed');
+		return PathUtils.join(Zotero.Attachments.getStorageDirectory(item).path, dirName);
 	},
 
 
@@ -29,14 +51,62 @@ var AgentParserOutput = {
 	},
 
 
-	/**
-	 * Get the SHA-256 of the PDF that existing results were generated from, as recorded in the
-	 * front matter of full.md
-	 */
-	async readSourceHash(outputDir) {
-		let path = PathUtils.join(outputDir, this.MARKDOWN_FILE);
+	async _readMetadata(metaPath) {
 		try {
-			let md = await IOUtils.readUTF8(path);
+			let raw = await IOUtils.readUTF8(metaPath);
+			let meta = JSON.parse(raw);
+			return meta && typeof meta == 'object' ? meta : null;
+		}
+		catch (e) {
+			return null;
+		}
+	},
+
+
+	/**
+	 * Locate the parsed Markdown file for an attachment (current flat/named file, renamed file
+	 * recorded in meta.json, or legacy full.md)
+	 */
+	async getMarkdownPath(item, filePath, legacyDirName) {
+		let outputDir = this.getOutputDir(item, filePath, legacyDirName);
+		let mdPath = PathUtils.join(outputDir, this.getMarkdownFileName(filePath));
+		if (await IOUtils.exists(mdPath)) {
+			return mdPath;
+		}
+		let meta = await this._readMetadata(PathUtils.join(outputDir, this.METADATA_FILE));
+		if (this._isSafeMarkdownName(meta?.output_file)) {
+			let trackedPath = PathUtils.join(outputDir, meta.output_file);
+			if (await IOUtils.exists(trackedPath)) {
+				return trackedPath;
+			}
+		}
+		if (!this.isStoredFile(item)) {
+			let legacyPath = PathUtils.join(outputDir, this.LEGACY_MARKDOWN_FILE);
+			return (await IOUtils.exists(legacyPath)) ? legacyPath : null;
+		}
+		let legacyDir = this.getLegacyOutputDir(item, filePath, legacyDirName);
+		if (legacyDir) {
+			let legacyPath = PathUtils.join(legacyDir, this.LEGACY_MARKDOWN_FILE);
+			if (await IOUtils.exists(legacyPath)) {
+				return legacyPath;
+			}
+		}
+		return null;
+	},
+
+
+	async _readHashFromMeta(metaPath) {
+		let meta = await this._readMetadata(metaPath);
+		if (meta && typeof meta.source_sha256 == 'string' && /^[0-9a-f]{64}$/.test(meta.source_sha256)) {
+			return meta.source_sha256;
+		}
+		return null;
+	},
+
+
+	async _readHashFromLegacyMarkdown(mdPath) {
+		try {
+			let md = await IOUtils.readUTF8(mdPath);
 			let frontMatter = md.match(/^---\n([\s\S]*?)\n---\n/);
 			let match = frontMatter && frontMatter[1].match(/^source_sha256: "([0-9a-f]{64})"$/m);
 			return match ? match[1] : null;
@@ -44,6 +114,29 @@ var AgentParserOutput = {
 		catch (e) {
 			return null;
 		}
+	},
+
+
+	/**
+	 * Get the SHA-256 of the PDF that existing results were generated from, checking current
+	 * meta.json, legacy meta.json, and legacy YAML front matter in full.md
+	 */
+	async readSourceHash(outputDir, { legacyDir = null } = {}) {
+		let hash = await this._readHashFromMeta(PathUtils.join(outputDir, this.METADATA_FILE));
+		if (hash) {
+			return hash;
+		}
+		if (legacyDir) {
+			hash = await this._readHashFromMeta(PathUtils.join(legacyDir, this.METADATA_FILE));
+			if (hash) {
+				return hash;
+			}
+			hash = await this._readHashFromLegacyMarkdown(PathUtils.join(legacyDir, this.LEGACY_MARKDOWN_FILE));
+			if (hash) {
+				return hash;
+			}
+		}
+		return this._readHashFromLegacyMarkdown(PathUtils.join(outputDir, this.LEGACY_MARKDOWN_FILE));
 	},
 	
 	
@@ -108,18 +201,19 @@ var AgentParserOutput = {
 	/**
 	 * Reduce raw backend output to what agents need:
 	 *
-	 *   full.md   Markdown with YAML front matter (Zotero metadata, source PDF hash)
-	 *   images/   Images referenced from full.md
+	 *   <title>.md  Markdown with a top HTML comment instructing AI Agents
+	 *   meta.json   Plugin/parsing metadata (source PDF hash, parser info)
+	 *   images/     Images referenced from the Markdown
 	 *
 	 * Everything else the parser returns (JSON intermediates, a copy of the PDF, crops of equations
-	 * and tables that full.md contains as LaTeX/HTML, etc.) is removed.
+	 * and tables that the Markdown contains as LaTeX/HTML, etc.) is removed.
 	 */
 	/**
 	 * @param {Object} options.parser - What the provider returned, with at least `service`
-	 * @param {Object} [options.parserFields] - Provider-specific front matter, written as
-	 *     parser_<name>
+	 * @param {Object} [options.parserFields] - Provider-specific metadata, written as
+	 *     parser_<name> in meta.json
 	 */
-	async finalize(stagingDir, { item, attachment, filePath, sha256, parser, parserFields = {} }) {
+	async finalize(stagingDir, { attachment, filePath, sha256, parser, parserFields = {} }) {
 		await this._hoistSingleDirectory(stagingDir);
 		
 		let files = await this._listFiles(stagingDir);
@@ -140,22 +234,45 @@ var AgentParserOutput = {
 		}
 		await this._pruneImages(PathUtils.join(stagingDir, this.IMAGES_DIR), md);
 
+		let repetition = this.findRepetition(md);
+		let fileName = PathUtils.filename(filePath);
+		let markdownFile = this.getMarkdownFileName(filePath);
+		let sourceRelPath = this.isStoredFile(attachment) ? `./${fileName}` : `../${fileName}`;
 		let meta = {
 			parsedAt: new Date().toISOString(),
 			parser,
 			parserFields,
+			outputFile: markdownFile,
 			source: {
 				attachmentKey: attachment.key,
-				fileName: PathUtils.filename(filePath),
+				fileName,
 				sha256
-			},
-			item: this.getItemMetadata(item || attachment)
+			}
 		};
 		await IOUtils.writeUTF8(
-			PathUtils.join(stagingDir, this.MARKDOWN_FILE),
-			this.buildFrontMatter(meta) + md
+			PathUtils.join(stagingDir, markdownFile),
+			this.buildAgentPrompt(sourceRelPath) + md
 		);
-		return { repetition: this.findRepetition(md) };
+		await IOUtils.writeUTF8(
+			PathUtils.join(stagingDir, this.METADATA_FILE),
+			JSON.stringify(this.buildMetadata(meta), null, 2) + '\n'
+		);
+		return { repetition, markdownFile };
+	},
+
+
+	buildAgentPrompt(sourceRelPath) {
+		let safePath = String(sourceRelPath).replace(/-->/g, '-- >');
+		return [
+			'<!--',
+			'Note for AI Agents:',
+			`- Source: This Markdown file was automatically parsed from the original paper PDF located at \`${safePath}\` (relative to this file).`,
+			'- Image links: Extracted figures are stored in `./images/` and referenced using relative paths — `![](images/<filename>)` in Markdown or `<img src="images/<filename>">` inside HTML tables. Resolve image paths relative to this Markdown file\'s directory.',
+			`- Fallback to original PDF: Automated PDF parsing may occasionally distort complex equations, tables, multi-column layouts, or figures. If any part looks garbled, truncated, or questionable, inspect the referenced image in \`./images/\` or read the original PDF directly at \`${safePath}\`.`,
+			'-->',
+			'',
+			''
+		].join('\n');
 	},
 	
 	
@@ -211,90 +328,62 @@ var AgentParserOutput = {
 	
 	
 	/**
-	 * Replace the output directory with the staging directory
+	 * Install parsed outputs from stagingDir into outputDir.
+	 *
+	 * For stored files, outputDir is the attachment's storage directory containing the source PDF,
+	 * so only the parsed files (Markdown, images/, meta.json) and any superseded legacy outputDir
+	 * are replaced -- never remove outputDir itself.
 	 */
-	async install(stagingDir, outputDir) {
-		await IOUtils.remove(outputDir, { recursive: true, ignoreAbsent: true });
-		await IOUtils.makeDirectory(PathUtils.parent(outputDir), { ignoreExisting: true });
-		await IOUtils.move(stagingDir, outputDir);
-	},
-
-
-	getItemMetadata(item) {
-		let get = (field) => {
-			try {
-				return item.getField(field) || null;
-			}
-			catch (e) {
-				return null;
-			}
-		};
-		let libraryPath = item.library.libraryType == 'group'
-			? `groups/${Zotero.Groups.getGroupIDFromLibraryID(item.libraryID)}`
-			: 'library';
-		let year = null;
-		let date = get('date');
-		if (date) {
-			year = Zotero.Date.strToDate(date).year || null;
+	async install(stagingDir, outputDir, { isStoredFile = true, markdownFile, legacyDir = null } = {}) {
+		if (!isStoredFile) {
+			await IOUtils.remove(outputDir, { recursive: true, ignoreAbsent: true });
+			await IOUtils.makeDirectory(PathUtils.parent(outputDir), { ignoreExisting: true });
+			await IOUtils.move(stagingDir, outputDir);
+			return;
 		}
-		return {
-			key: item.key,
-			itemType: Zotero.ItemTypes.getName(item.itemTypeID),
-			title: get('title'),
-			creators: item.isRegularItem()
-				? item.getCreators().map(c => ({
-					creatorType: Zotero.CreatorTypes.getName(c.creatorTypeID),
-					...(c.fieldMode == 1
-						? { name: c.lastName }
-						: { firstName: c.firstName, lastName: c.lastName })
-				}))
-				: [],
-			date,
-			year: year ? parseInt(year) : null,
-			publicationTitle: get('publicationTitle') || get('proceedingsTitle') || get('bookTitle'),
-			DOI: get('DOI'),
-			ISBN: get('ISBN'),
-			url: get('url'),
-			citationKey: get('citationKey'),
-			abstract: get('abstractNote'),
-			tags: item.getTags().map(t => t.tag),
-			zoteroURI: `zotero://select/${libraryPath}/items/${item.key}`
-		};
+		await IOUtils.makeDirectory(outputDir, { ignoreExisting: true });
+		let prevMeta = await this._readMetadata(PathUtils.join(outputDir, this.METADATA_FILE));
+		if (this._isSafeMarkdownName(prevMeta?.output_file) && prevMeta.output_file != markdownFile) {
+			await IOUtils.remove(PathUtils.join(outputDir, prevMeta.output_file), { ignoreAbsent: true });
+		}
+		let destImages = PathUtils.join(outputDir, this.IMAGES_DIR);
+		await IOUtils.remove(destImages, { recursive: true, ignoreAbsent: true });
+		let srcImages = PathUtils.join(stagingDir, this.IMAGES_DIR);
+		if (await IOUtils.exists(srcImages)) {
+			await IOUtils.move(srcImages, destImages);
+		}
+		let destMD = PathUtils.join(outputDir, markdownFile);
+		await IOUtils.remove(destMD, { ignoreAbsent: true });
+		await IOUtils.move(PathUtils.join(stagingDir, markdownFile), destMD);
+		let destMeta = PathUtils.join(outputDir, this.METADATA_FILE);
+		await IOUtils.remove(destMeta, { ignoreAbsent: true });
+		await IOUtils.move(PathUtils.join(stagingDir, this.METADATA_FILE), destMeta);
+		if (legacyDir && legacyDir != outputDir
+				&& (await IOUtils.exists(PathUtils.join(legacyDir, this.LEGACY_MARKDOWN_FILE)))) {
+			await IOUtils.remove(legacyDir, { recursive: true, ignoreAbsent: true });
+		}
 	},
 
 
-	buildFrontMatter(meta) {
-		let { item, source, parser } = meta;
-		let q = v => JSON.stringify(v);
-		let lines = ['---'];
+	buildMetadata({ parsedAt, parser, parserFields, outputFile, source }) {
+		let data = {};
 		let add = (key, value) => {
 			if (value === null || value === undefined || value === '' || (Array.isArray(value) && !value.length)) {
 				return;
 			}
-			lines.push(`${key}: ${Array.isArray(value) ? '[' + value.map(q).join(', ') + ']' : q(value)}`);
+			data[key] = value;
 		};
-		add('title', item.title);
-		add('authors', item.creators.map(c => c.name || [c.firstName, c.lastName].filter(Boolean).join(' ')));
-		add('year', item.year);
-		add('date', item.date);
-		add('publication', item.publicationTitle);
-		add('doi', item.DOI);
-		add('url', item.url);
-		add('citation_key', item.citationKey);
-		add('tags', item.tags);
-		add('zotero_item_key', item.key);
 		add('zotero_attachment_key', source.attachmentKey);
-		add('zotero_uri', item.zoteroURI);
 		add('source_file', source.fileName);
 		add('source_sha256', source.sha256);
+		add('output_file', outputFile);
 		add('parser', parser.service);
-		for (let [name, value] of Object.entries(meta.parserFields || {})) {
+		for (let [name, value] of Object.entries(parserFields || {})) {
 			add('parser_' + name, value);
 		}
 		add('parser_fallback_reason', parser.fallbackReason);
-		add('parsed_at', meta.parsedAt);
-		lines.push('---', '', '');
-		return lines.join('\n');
+		add('parsed_at', parsedAt);
+		return data;
 	},
 
 

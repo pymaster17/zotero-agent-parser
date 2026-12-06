@@ -35,8 +35,7 @@ agentparser-pref-timeout = Parse timeout (minutes, from when the service starts 
 agentparser-pref-wait-file = Wait for PDF download (minutes):
 
 agentparser-pref-output = Output
-agentparser-pref-output-desc = Results are saved in the attachment's storage directory (storage/<attachment key>/<folder name>/) and contain only full.md and images/. The YAML front matter in full.md records the title, authors, DOI, Zotero link and a hash of the source PDF. WebDAV file sync uploads the whole directory; Zotero Storage only uploads the PDF itself.
-agentparser-pref-dir-name = Output folder name:
+agentparser-pref-output-desc = Results are saved directly in the attachment's storage directory (storage/<attachment key>/): <filename>.md (with a top HTML comment prompt for AI Agents), images/, and meta.json (plugin metadata such as source PDF hash and parser info). WebDAV file sync uploads the whole directory; Zotero Storage only uploads the PDF itself.
 agentparser-pref-success-tag = Tag to add after parsing:
 agentparser-pref-mark-sync =
     .label = Mark the attachment for upload after parsing so WebDAV syncs the results to other computers

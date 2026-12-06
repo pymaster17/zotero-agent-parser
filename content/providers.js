@@ -54,7 +54,7 @@
  *                                          -- optional; another way to parse a file whose output
  *                                             repeated itself
  *   describe(parserInfo) -> String,         -- optional; for log messages
- *   frontMatter(parserInfo) -> Object,      -- optional; written to full.md as parser_<name>
+ *   frontMatter(parserInfo) -> Object,      -- optional; written to meta.json as parser_<name>
  *   create(ctx, variant) -> backend,
  * }
  *
@@ -62,7 +62,8 @@
  *
  * backend.parse(job) leaves the raw results in job.stagingDir (one Markdown file plus images/,
  * see AgentParserOutput.finalize()) and returns an object describing the parser, which goes into
- * the front matter. backend.parseBatch(batch) is optional. backend.test() checks the connection.
+ * meta.json (while the Markdown is finalized as <stem>.md with an Agent note). backend.parseBatch(batch)
+ * is optional. backend.test() checks the connection.
  *
  * job = {
  *   filePath, fileName, fileSize, sha256,

@@ -117,7 +117,7 @@
 			await AgentParserHTTP.download(resultURL, zipPath, { headers: this._authHeaders(resultURL) });
 			await AgentParserOutput.extractZip(zipPath, job.stagingDir);
 
-			// Describes the parser in full.md (see frontMatter() below)
+			// Describes the parser in meta.json (see frontMatter() below)
 			return {
 				service: ID,
 				url: this.baseURL,

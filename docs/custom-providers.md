@@ -83,7 +83,7 @@ AgentParserProviders.register({
 	getConcurrency: ctx => parseInt(ctx.getPref('concurrency')) || 1,     // 可选，默认 1
 	getSetupIssue: ctx => (ctx.getPref('url') ? null : { message: '未填写服务地址' }),   // 可选
 	classifyError: e => (e.isNetworkError ? 'unavailable' : 'error'),    // 可选，默认 'error'
-	frontMatter: info => ({ model: info.model }),                        // 可选：写入 full.md 的 parser_<名称>
+	frontMatter: info => ({ model: info.model }),                        // 可选：写入 meta.json 的 parser_<名称>
 	create: (ctx, variant) => new MyBackend(ctx.getPref),
 });
 ```
@@ -96,7 +96,7 @@ AgentParserProviders.register({
 
 `create()` 返回的对象需要实现 `parse(job)`：把结果放进 `job.stagingDir`——一个 Markdown 文件，加上它以相对路径引用的 `images/` 目录（也可以直接解压一个这样的 ZIP，ZIP 只有一个顶层目录时会自动展开）——然后返回一个描述解析方式的对象。插件随后会：
 
-- 把 Markdown 整理成 `full.md`，在开头加上 Zotero 元数据的 YAML（`parser` 为服务 ID，`frontMatter()` 返回的字段写成 `parser_<名称>`）；
+- 把 Markdown 整理成与 PDF 同名的 `<文件名>.md`（顶部附加给 Agent 的英文 HTML 注释提示），并将解析元数据写入 `meta.json`（`parser` 为服务 ID，`frontMatter()` 返回的字段写成 `parser_<名称>`）；
 - 删除没被引用的图片和其他文件；
 - 检查输出是否陷入重复（可用 `getFallback()` 提供换一种方式重新解析的方案）；
 - 安装到附件目录，按设置添加标签、标记同步。

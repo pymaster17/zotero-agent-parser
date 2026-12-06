@@ -114,7 +114,7 @@
 			else {
 				await IOUtils.writeUTF8(PathUtils.join(job.stagingDir, 'full.md'), await response.text());
 			}
-			// Goes into full.md as parser: <id> (and parser_<name> from frontMatter())
+			// Goes into meta.json as parser: <id> (and parser_<name> from frontMatter())
 			return { service: this.id, url: this.baseURL };
 		}
 	}

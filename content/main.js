@@ -936,8 +936,7 @@ AgentParser = {
 				try {
 					let path = await attachment.getFilePathAsync();
 					if (path) {
-						let dir = AgentParserOutput.getOutputDir(attachment, path, dirName);
-						parsed = await IOUtils.exists(PathUtils.join(dir, AgentParserOutput.MARKDOWN_FILE));
+						parsed = !!(await AgentParserOutput.getMarkdownPath(attachment, path, dirName));
 					}
 				}
 				catch (e) {
@@ -1367,10 +1366,12 @@ AgentParser = {
 			return null;
 		}
 		
-		let outputDir = AgentParserOutput.getOutputDir(attachment, filePath, this.getPref('outputDirName'));
+		let legacyDirName = this.getPref('outputDirName');
+		let outputDir = AgentParserOutput.getOutputDir(attachment, filePath, legacyDirName);
+		let legacyDir = AgentParserOutput.getLegacyOutputDir(attachment, filePath, legacyDirName);
 		job.status = 'preparing';
 		let sha256 = await AgentParserOutput.sha256(filePath);
-		if (!job.force && (await AgentParserOutput.readSourceHash(outputDir)) == sha256) {
+		if (!job.force && (await AgentParserOutput.readSourceHash(outputDir, { legacyDir })) == sha256) {
 			Zotero.debug(`Agent Parser: ${job.key} is already parsed -- skipping`);
 			this._parsed.set(job.key, true);
 			this._changed();
@@ -1384,12 +1385,12 @@ AgentParser = {
 		let stagingDir = PathUtils.join(tempDir, 'out');
 		await IOUtils.makeDirectory(stagingDir, { createAncestors: true });
 		
-		let ctx = { job, attachment, filePath, outputDir, sha256, tempDir, stagingDir };
+		let ctx = { job, attachment, filePath, outputDir, legacyDir, sha256, tempDir, stagingDir };
 		ctx.backendJob = {
 			ctx,
 			filePath,
 			fileName: PathUtils.filename(filePath),
-			// Services can choke on non-ASCII names, and the real name is recorded in full.md
+			// Services can choke on non-ASCII names, and the real name is recorded in meta.json
 			uploadName: attachment.key + '.pdf',
 			// Unique within a batch even across libraries
 			dataID: `${attachment.libraryID}-${attachment.key}`,
@@ -1513,8 +1514,7 @@ AgentParser = {
 		catch (e) {
 			Zotero.logError(e);
 		}
-		let { repetition } = await AgentParserOutput.finalize(stagingDir, {
-			item: attachment.parentItem,
+		let { repetition, markdownFile } = await AgentParserOutput.finalize(stagingDir, {
 			attachment,
 			filePath,
 			sha256,
@@ -1542,7 +1542,11 @@ AgentParser = {
 				return false;
 			}
 		}
-		await AgentParserOutput.install(stagingDir, outputDir);
+		await AgentParserOutput.install(stagingDir, outputDir, {
+			isStoredFile: AgentParserOutput.isStoredFile(attachment),
+			markdownFile,
+			legacyDir: ctx.legacyDir
+		});
 		if (fallback) {
 			this._enqueueFallback(job, fallback);
 		}
@@ -1734,34 +1738,33 @@ AgentParser = {
 
 
 	/**
-	 * @return {Promise<String|null>} - Path of full.md, if the attachment has results
+	 * @return {Promise<String|null>} - Path of the parsed Markdown file, if the attachment has results
 	 */
 	async getResultPath(attachment) {
 		let path = await attachment.getFilePathAsync();
 		if (!path) {
 			return null;
 		}
-		let dir = AgentParserOutput.getOutputDir(attachment, path, this.getPref('outputDirName'));
-		let md = PathUtils.join(dir, AgentParserOutput.MARKDOWN_FILE);
-		let exists = await IOUtils.exists(md);
+		let md = await AgentParserOutput.getMarkdownPath(attachment, path, this.getPref('outputDirName'));
+		let exists = !!md;
 		if (this._parsed.get(attachment.libraryKey) !== exists) {
 			this._parsed.set(attachment.libraryKey, exists);
 			this._changed();
 		}
-		return exists ? md : null;
+		return md;
 	},
 
 
 	async revealSelected(win) {
 		let attachments = this.getParsableAttachments(win.ZoteroPane.getSelectedItems());
+		let dirName = this.getPref('outputDirName');
 		for (let attachment of attachments) {
 			let path = await attachment.getFilePathAsync();
 			if (!path) {
 				continue;
 			}
-			let dir = AgentParserOutput.getOutputDir(attachment, path, this.getPref('outputDirName'));
-			let md = PathUtils.join(dir, AgentParserOutput.MARKDOWN_FILE);
-			if (await IOUtils.exists(md)) {
+			let md = await AgentParserOutput.getMarkdownPath(attachment, path, dirName);
+			if (md) {
 				Zotero.File.reveal(md);
 				return;
 			}
@@ -1777,14 +1780,14 @@ AgentParser = {
 		let libraryID = win.ZoteroPane.getSelectedLibraryID();
 		let attachments = (await Zotero.Items.getAll(libraryID, false, false))
 			.filter(item => this.isParsable(item));
+		let dirName = this.getPref('outputDirName');
 		let missing = [];
 		for (let attachment of attachments) {
 			let path = await attachment.getFilePathAsync();
 			if (!path) {
 				continue;
 			}
-			let dir = AgentParserOutput.getOutputDir(attachment, path, this.getPref('outputDirName'));
-			if (!(await IOUtils.exists(PathUtils.join(dir, AgentParserOutput.MARKDOWN_FILE)))) {
+			if (!(await AgentParserOutput.getMarkdownPath(attachment, path, dirName))) {
 				missing.push(attachment);
 			}
 		}

@@ -47,7 +47,7 @@
 
 ### MinerU 云端
 
-**URL 直传**：从白名单域名保存的 PDF，插件会把附件记录的下载地址直接交给 MinerU，由服务端自己下载，省去上传时间。提交前插件会先请求一次该地址，确认返回的是 PDF 且大小与本地文件一致；不满足条件，或 MinerU 下载/解析失败时，自动改为上传本地文件。`full.md` 的 YAML 中 `parser_input` 记录了实际使用的方式。
+**URL 直传**：从白名单域名保存的 PDF，插件会把附件记录的下载地址直接交给 MinerU，由服务端自己下载，省去上传时间。提交前插件会先请求一次该地址，确认返回的是 PDF 且大小与本地文件一致；不满足条件，或 MinerU 下载/解析失败时，自动改为上传本地文件。`meta.json` 中的 `parser_input` 记录了实际使用的方式。
 
 默认白名单（可在设置中修改，子域名也算在内）：`arxiv.org`、`aclanthology.org`、`isca-archive.org`（Interspeech 等）、`jmlr.org`、`openaccess.thecvf.com`、`proceedings.iclr.cc`、`proceedings.mlr.press`（ICML 等）、`proceedings.neurips.cc`。这些站点不需要登录就能直接下载 PDF，并且会返回文件大小。需要登录或机构权限的站点（IEEE Xplore、ACM DL、ScienceDirect）、带反爬虫拦截的站点（OpenReview、MDPI），以及不返回文件大小的站点（AAAI、HAL），加入白名单也用不上。
 
@@ -98,35 +98,37 @@
 2. **仍然重复时，改用 pipeline 模型。** pipeline 用独立的版面、OCR 和表格模型，可以处理 VLM 自身陷入的重复。
 3. **还是重复时，保留原来的结果。**
 
-只有结果不再重复，才会替换原结果。这时 YAML 中会记录 `parser_model`、`parser_ocr` 和 `parser_fallback_reason`。如果设置里已经开启了强制 OCR，会跳过第 1 步。
+只有结果不再重复，才会替换原结果。这时 `meta.json` 中会记录 `parser_model`、`parser_ocr` 和 `parser_fallback_reason`。如果设置里已经开启了强制 OCR，会跳过第 1 步。
 
-插件会把 PDF 的 SHA-256 写在 `full.md` 开头的 YAML 里。PDF 没有变化时，重复触发会直接跳过。队列保存在偏好设置中，Zotero 重启后会继续处理。
+插件会把 PDF 的 SHA-256 写在 `meta.json` 里（同时兼容读取旧版 `full.md` 开头的 YAML）。PDF 没有变化时，重复触发会直接跳过。队列保存在偏好设置中，Zotero 重启后会继续处理。
 
 ## 产物结构
 
 ```
 <Zotero 数据目录>/storage/<附件键>/
-├── 论文.pdf
-└── parsed/                  # 文件夹名可在设置中修改
-    ├── full.md              # Markdown 正文
-    └── images/              # full.md 引用的插图（用相对路径引用）
+├── <title>.pdf
+├── <title>.md               # 解析后的 Markdown 正文（顶部含给 Agent 的英文 HTML 注释提示）
+├── meta.json                # 插件/解析元数据（哈希、输出文件名、服务与模型信息）
+└── images/                  # <title>.md 引用的插图（用相对路径引用）
 ```
 
-`full.md` 开头是一段 YAML，记录标题、作者、年份、DOI、标签、`zotero://` 链接、源 PDF 的 SHA-256、所用模型（`parser_model`，开启 OCR 时还有 `parser_ocr`）和解析时间；正文中公式为 LaTeX，表格为 HTML。MinerU 会给每个公式和表格另存一张截图，但正文已经有对应的文本，所以 `images/` 中只保留 `full.md` 实际引用的图片，其余截图会被删除。解析服务返回的其他文件（JSON 中间结果、PDF 副本等）也会被丢弃。
+`<title>.md` 与原 PDF 同名并扁平化存放在附件根目录，顶部注入一段 `<!-- ... -->` 英文 HTML 注释提示词（Markdown 预览自动隐藏，AI Agent 读取源码可见），向 Agent 说明该文档由哪个 PDF 解析而来、图片采用 `images/<filename>` 相对路径协议，以及解析出现公式/表格/多栏失真时可直接读取同目录原 PDF。正文中公式为 LaTeX，表格为 HTML。
+
+`meta.json` 仅记录插件和解析相关信息，包括附件键（`zotero_attachment_key`）、源文件名（`source_file`）、源 PDF 的 SHA-256（`source_sha256`）、输出文件名（`output_file`）、所用服务（`parser`）与模型字段（`parser_model`、开启 OCR 时的 `parser_ocr` 等）以及解析时间（`parsed_at`）。兼容读取旧版 `parsed/full.md` 及旧版 `full.md` YAML 哈希。MinerU 会给每个公式和表格另存一张截图，但正文已经有对应的文本，所以 `images/` 中只保留正文实际引用的图片，其余截图会被删除。解析服务返回的其他文件（JSON 中间结果、PDF 副本等）也会被丢弃。
 
 ## 同步说明（重要）
 
-- **WebDAV**：Zotero 的 WebDAV 文件同步会把整个附件目录打成 ZIP 上传，`parsed/` 也包含在内。但 Zotero 只根据主文件（PDF）的修改时间判断是否需要同步，所以解析完成后插件会做两件事：把附件标记为待上传，并更新 PDF 的修改时间。这样其他电脑即使已经有这个 PDF，也会重新下载带解析产物的 ZIP。这一行为可以在设置中关闭（「解析完成后标记附件待上传」）。
-- **Zotero 自带存储（ZFS）**：PDF 是作为单个文件上传的，不会附带 `parsed/`，因此产物**不会**通过 ZFS 同步。
+- **WebDAV**：Zotero 的 WebDAV 文件同步会把整个附件目录打成 ZIP 上传，`<title>.md`、`images/` 和 `meta.json` 都会包含在内。但 Zotero 只根据主文件（PDF）的修改时间判断是否需要同步，所以解析完成后插件会做两件事：把附件标记为待上传，并更新 PDF 的修改时间。这样其他电脑即使已经有这个 PDF，也会重新下载带解析产物的 ZIP。这一行为可以在设置中关闭（「解析完成后标记附件待上传」）。
+- **Zotero 自带存储（ZFS）**：PDF 是作为单个文件上传的，不会附带解析产物，因此产物**不会**通过 ZFS 同步。
 - 「跳过从同步下载的条目」默认开启：从同步收到的新条目不会在本机重复解析，由添加它的那台电脑负责解析并上传。
-- 链接文件（linked file）默认不解析。开启后，产物写在 PDF 旁边的 `<文件名>.parsed/` 文件夹中，不经过 Zotero 同步。
+- 链接文件（linked file）默认不解析。开启后，为避免同一文件夹下多篇 PDF 冲突，产物写在 PDF 旁边的 `<文件名>.parsed/` 文件夹中（`<文件名>.md`、`images/`、`meta.json`），不经过 Zotero 同步。
 
 ## 注意
 
-- 各服务产出的 Markdown 都会统一整理成 `full.md`；YAML 中的 `parser` 字段记录所用的服务（如 `mineru-cloud-v4`、`paddleocr`）。
+- 各服务产出的 Markdown 都会统一整理为与源 PDF 同名的 `<文件名>.md`；`meta.json` 中的 `parser` 字段记录所用的服务（如 `mineru-cloud-v4`、`paddleocr`）。
 - API Token 和 Key 以明文保存在 Zotero 配置目录的 `prefs.js` 中。
 - 云端 v4 API 对单个文件的限制是 200 MB / 200 页。超出的 PDF 在提交前就会标为「超出服务限制」，不会上传。需要解析长文档时，可以先拆分 PDF，或改用限制更宽的服务。
-- 上传给服务端的文件名统一为 `<附件键>.pdf`，以避开非 ASCII 文件名带来的问题；原文件名会记录在 `full.md` 开头的 YAML 中。
+- 上传给服务端的文件名统一为 `<附件键>.pdf`，以避开非 ASCII 文件名带来的问题；原文件名会记录在 `meta.json` 中。
 - 自动更新读取仓库根目录的 `updates.json`；旧的轻量版读取 `updates-lite.json`，它指向同一个文件，更新一次后就会改用 `updates.json`。
 
 ### PaddleOCR（百度）
@@ -162,7 +164,7 @@
 - 文件大小、页数限制，并发数，是否支持批处理；
 - 设置是否完整（缺 Token、服务未运行等），不完整时它的文件留在队列中；
 - 错误分类：`busy` 稍后重试，`unavailable` 等服务恢复，`limit` 超出限制，`error` 普通失败；
-- 输出重复时的回退方案，以及写入 `full.md` YAML 的字段；
+- 输出重复时的回退方案，以及写入 `meta.json` 的字段；
 - 设置页中自己的一栏：声明字段自动生成，或用 XHTML 片段和脚本。
 
 服务需要把结果整理成一个 Markdown 文件加 `images/` 目录，放在给定的目录中，并用统一的进度阶段（`preparing`、`uploading`、`pending`、`parsing`、`downloading`）报告进度。

@@ -8,6 +8,7 @@ pref("extensions.agentparser.pollIntervalSeconds", "3");
 pref("extensions.agentparser.showNotifications", true);
 
 // Output
+// Legacy output subfolder name (still used for linked files and detecting earlier results)
 pref("extensions.agentparser.outputDirName", "parsed");
 pref("extensions.agentparser.markForSync", true);
 pref("extensions.agentparser.successTag", "");
